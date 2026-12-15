@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esto está pasando en mi cabeza</title>
+<meta name="claude:search" content="Portfolio de una estudiante de Comunicación Audiovisual. Una cinta curva de proyectos que se doblan como papel avanza con el scroll mientras detrás pasa la lista de títulos; cada proyecto abre su historia contada en primera persona, con un videojuego jugable, una revista que se hojea, un cartel que lleva a un prototipo en realidad aumentada y una baraja de la que sacar cartas. Sigue una presentación personal, una galería de fotos sobre negro y el contacto.">
+<style>
+@font-face{font-family:'Inter Tight';src:url(fonts/intertight.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Dela';src:url(fonts/dela.woff2) format('woff2');font-display:swap}@font-face{font-family:'Boli';src:url(fonts/labelle.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Caveat';src:url(fonts/caveat.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--ghost:#ececec;--mute:#8a8a8a;--line:#e6e6e6;--sans:'Inter Tight','Helvetica Neue',Arial,sans-serif;--hand:'Boli','Caveat','Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);--g:max(2.2vw,16px)}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+::selection{background:#dff700}
+:focus-visible{outline:2px solid #3f22ec;outline-offset:3px}
+.hand{font-family:var(--hand);font-weight:400;letter-spacing:0}
+.hand,.ann,.ix .star,.pho figcaption,.yo-foto figcaption,.yo-fun .hint,.kc .ba em,.stp i,.stk small,.cs-txt .note,.crx .say{-webkit-text-stroke:.4px currentColor;font-synthesis:none}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;border:0;font-size:15px;font-weight:500;transition:transform .4s var(--ease),background .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:18px var(--g);font-size:13px;transition:color .4s;pointer-events:none}
+.top>*{pointer-events:auto}
+.top.dark{color:#fff}
+.top.sc{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.top.sc.dark{background:transparent;backdrop-filter:none}
+.top .me{font-weight:600}
+.top .me span{font-weight:400;color:var(--mute);margin-left:10px}
+.top nav{display:flex;gap:18px}
+.top nav a{position:relative;padding:6px 0}
+.top nav a::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.top nav a:hover::after,.top nav a.on::after{transform:scaleX(1);transform-origin:left}
+.top .rt{justify-self:end;display:flex;gap:18px;align-items:center}
+.top .rt button{background:none;border:0;padding:6px 0;font-size:13px}
+.top .rt button[aria-pressed=true]{text-decoration:line-through}
+@media(max-width:820px){.top{grid-template-columns:1fr auto}.top nav{display:none}.top .me span,#clock{display:none}}
+#cur{position:fixed;left:0;top:0;z-index:99;pointer-events:none;opacity:0;transition:opacity .3s}
+#cur span{position:absolute;left:14px;top:14px;white-space:nowrap;background:var(--ink);color:#fff;font-size:13px;padding:6px 11px;border-radius:99px;transform:scale(.6);opacity:0;transition:transform .35s var(--ease),opacity .25s}
+#cur.on span{transform:none;opacity:1}
+@media (pointer:fine){#cur{opacity:1}}
+</style>
+<header class="top" id="top">
+  <a class="me" href="#inicio">Sara González Hidalgo<span data-en="Audiovisual Communication">Comunicación Audiovisual</span></a>
+  <nav aria-label="Secciones" data-en-aria="Sections"><a href="#proyectos" data-s="proyectos" data-en="Projects">Proyectos</a><a href="#galeria" data-s="galeria" data-en="How I work">Cómo trabajo</a><a href="#yo" data-s="yo" data-en="About me">Sobre mí</a><a href="#hola" data-s="hola" data-en="Contact">Contacto</a></nav>
+  <div class="rt"><span id="clock">Málaga</span><button id="lang" type="button">EN</button><button id="calm" aria-pressed="false" title="Quitar o poner las animaciones" data-en-title="Turn animations on or off" data-en="Motion">Movimiento</button></div>
+</header>
+<div id="cur" aria-hidden="true"><span data-en="Open">Abrir</span></div>
+
+<style>
+#inicio{position:relative;height:calc(100svh + var(--n,10)*var(--step,560px))}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.t1{position:absolute;left:0;right:0;top:50%;margin:0;transform:translateY(-54%);text-align:center;font-weight:600;font-size:clamp(52px,10.6vw,190px);line-height:.86;letter-spacing:-.065em;z-index:1;will-change:transform,opacity}
+.t1 span{display:block;overflow:hidden;padding:.04em 0 .06em}
+.t1 i{display:block;font-style:normal;transform:translateY(105%);animation:rise 1.4s var(--ease) forwards}
+.t1 span:nth-child(2) i{animation-delay:.12s}
+.t1 .mc{display:inline;position:relative;overflow:visible;padding:0}
+.t1.typing i{animation:none;transform:none}
+.t1.typing span,.t1.done span{overflow:visible}
+.t1 .car{display:inline-block;width:.06em;height:.78em;background:currentColor;margin-left:.03em;vertical-align:-.02em;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.strike{display:none!important;position:absolute;left:-4%;top:28%;width:108%;height:44%;overflow:visible;pointer-events:none;fill:none;stroke:#0a0a0a;stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;opacity:0}
+.strike path+path{stroke-width:5}
+.t1.struck .strike{opacity:1;transition:stroke-dashoffset .55s var(--ease);stroke-dashoffset:0}
+.t1.struck .strike path+path{transition:stroke-dashoffset .5s .25s var(--ease)}
+.scrawl{position:absolute;right:-4%;top:96%;font:400 max(.2em,15px)/1 var(--hand);color:#0a0a0a;letter-spacing:0;white-space:nowrap;-webkit-text-stroke:.6px currentColor;rotate:-3deg;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s .2s steps(24)}
+.t1.struck .scrawl{display:none}
+.calm .strike,.calm .scrawl{display:none}
+/* linterna: debajo del blanco hay un collage de trabajos */
+/* linterna de tinta invisible: luz amarilla y, dentro, notas y garabatos que solo se ven al alumbrar */
+.torch{position:absolute;inset:0;z-index:0;pointer-events:none}
+.torch .beam{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;overflow:visible}
+.torch .beam path{fill:#e2ef00}
+.torch .inkwrap{position:absolute;inset:0;clip-path:path('M0 0Z')}
+.ink{position:absolute;left:var(--x);top:var(--y);font:400 clamp(18px,1.7vw,26px)/1.15 var(--hand);color:#0a0a0a;-webkit-text-stroke:.5px currentColor;rotate:var(--r,0deg);white-space:nowrap}
+.ink.big{font-size:clamp(22px,2.2vw,34px)}
+.ink svg{display:block;overflow:visible;fill:none;stroke:#0a0a0a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.inkhint{position:absolute;left:50%;top:clamp(80px,13vh,120px);translate:-50% 0;font:400 clamp(15px,1.3vw,19px)/1 var(--hand);color:#9a9a9a;z-index:2;white-space:nowrap;transition:opacity .6s}
+.inkhint.gone{opacity:0}
+.calm .torch,.calm .inkhint{display:none}
+@media(prefers-reduced-motion:reduce){.torch,.inkhint{display:none}}
+@keyframes rise{to{transform:none}}
+.names{position:absolute;left:0;right:0;top:50%;margin:0;padding:0;list-style:none;text-align:center;z-index:1;will-change:transform}
+.names li{font-weight:600;font-size:clamp(60px,12.5vw,228px);line-height:.92;letter-spacing:-.065em;white-space:nowrap;color:var(--ghost);height:var(--lh)}
+.ribbon{position:absolute;inset:0;perspective:1500px;z-index:2}
+.rw{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;pointer-events:none}
+.ribbon{pointer-events:none}.fig{pointer-events:auto}
+.fig{position:absolute;left:50%;top:50%;margin:0;height:var(--h);transform-style:preserve-3d;will-change:transform,opacity}
+.fig button{all:unset;display:block;height:100%;cursor:pointer}
+.fig img{height:100%;width:auto;max-width:none;box-shadow:0 30px 60px -28px rgba(0,0,0,.35);transition:transform .7s var(--ease)}
+.fig.act button:hover img{transform:scale(1.035)}
+.gl .fig img{opacity:0;box-shadow:none}
+.glc{position:absolute;inset:0;z-index:3;pointer-events:none}
+.gl .fig .ann{display:none}
+#note{position:absolute;left:0;top:0;bottom:auto;z-index:5;opacity:0;translate:0 8px;white-space:normal;width:max-content;line-height:1.05;text-shadow:0 0 8px #fff,0 0 3px #fff}
+html:not(.gl) #note{display:none}
+#note.on{opacity:1;translate:0 0;transition:opacity .5s .2s,translate .6s .2s var(--ease)}
+.calm #note{display:none}
+@media(max-width:760px){.ann{left:18%;white-space:normal;width:min(62vw,250px);font-size:21px}}
+.capbar .c u{white-space:nowrap}
+.ann{position:absolute;left:52%;bottom:calc(100% + 16px);padding-left:46px;transform:rotate(-3deg);transform-origin:left bottom;font:400 clamp(22px,1.8vw,30px)/1.15 var(--hand);white-space:nowrap;opacity:0;transition:opacity .5s,translate .6s var(--ease);translate:0 8px;pointer-events:none;z-index:4}
+.ann svg{position:absolute;left:2px;top:16px;width:40px;height:48px;overflow:visible}
+.ann path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fig.act .ann{opacity:1;translate:0 0;transition-delay:.25s}
+.sub{position:absolute;left:var(--g);bottom:64px;max-width:360px;margin:0;font-size:17px;line-height:1.35;z-index:4;will-change:opacity}
+.sub p{margin:0}
+.rush{display:inline-block;margin-top:16px;padding:10px 16px;border-radius:99px;background:#0a0a0a;color:#fff;font-size:14px;font-weight:600;transition:background .3s,transform .4s var(--ease)}
+.rush:hover{background:#e2ef00;color:#0a0a0a;transform:translateY(-2px)}
+.capbar{position:absolute;left:0;right:0;bottom:22px;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;padding:0 var(--g);font-size:13px;z-index:4;align-items:end}
+.capbar .c{text-align:center;background:none;border:0;padding:6px 10px;font:inherit;color:inherit;cursor:pointer;border-radius:99px}
+.capbar .c:empty{pointer-events:none}.capbar .c u{text-decoration:none;margin-left:10px;padding:3px 10px;border-radius:99px;background:var(--ink);color:#fff}
+.capbar .c:hover u{background:var(--ac)}
+.capbar .c b{font-weight:600}
+.capbar .c i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--ac,#ddd);transition:background .4s}
+.capbar .r{justify-self:end;color:var(--mute)}
+.capbar .l{color:var(--mute);font-variant-numeric:tabular-nums}
+.prog{position:absolute;left:var(--g);right:var(--g);bottom:0;height:2px;z-index:4}
+.prog i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+@media(max-width:760px){.capbar{grid-template-columns:1fr auto}.capbar .c{grid-column:1/-1;grid-row:1;text-align:left}.sub{bottom:64px;font-size:15px;max-width:290px}}
+.fig figcaption{display:none}
+.calm #inicio{height:auto}
+.calm .pin{position:static;height:auto;overflow:visible;padding:120px var(--g) 60px}
+.calm .t1{position:static;transform:none!important;opacity:1!important;margin-bottom:24px}
+.calm .t1 i{transform:none}
+.calm .names,.calm .capbar,.calm .prog,.calm .ann,.calm .glc{display:none}
+.calm .sub{position:static;opacity:1!important;margin:0 auto 60px;text-align:center}
+.calm .ribbon{position:static;perspective:none}
+.calm .rw{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:40px 24px;transform:none!important}
+.calm .fig{position:static;height:auto;transform:none!important;opacity:1!important}
+.calm .fig img{height:auto;width:100%;opacity:1}
+.calm .fig figcaption{display:block;margin-top:10px;font-size:14px}
+</style>
+<section id="inicio" aria-labelledby="h1">
+  <div class="pin" id="pin">
+    
+    <h1 class="t1" id="h1" aria-label="Esto está pasando en mi cabeza"><span><i id="ty1">Esto está pasando</i></span><span><i id="ty2">en <span class="mc" id="mc">mi cabeza<svg class="strike" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 38C70 22 140 44 210 28S330 18 394 30"/><path d="M14 46C90 34 180 52 260 36S350 30 388 40"/></svg><b class="scrawl" id="scrawl"></b></span></i></span></h1>
+    <ol class="names" id="names" aria-hidden="true"></ol>
+    <div class="ribbon" id="ribbon"><div class="rw" id="rw"></div></div><span class="ann" id="note" aria-hidden="true"></span>
+    <div class="sub" id="sub"><p data-en="I’m Sara. My favourite moment is when nothing’s been decided yet and someone blurts out “what if we try this?”. If I’m sold, I need to see it made. Almost everything below started like that.">Soy Sara. Mi momento favorito es cuando todavía no hay nada decidido y alguien suelta «¿y si probamos esto?». Si me convence, necesito verlo hecho. Casi todo lo que viene ahora empezó así.</p><a class="rush" href="#proyectos" data-en="No time? See all the projects →">¿Sin tiempo? Todos los proyectos →</a></div>
+    <div class="capbar" aria-live="polite"><span class="l" id="idx">(00/00)</span><button class="c" id="cap" type="button"></button><span class="r" id="hint" data-en="Scroll or drag">Baja o arrastra</span></div>
+    <div class="prog" aria-hidden="true"><i id="progi"></i></div>
+  </div>
+</section>
+
+<style>
+#proyectos{padding:clamp(90px,13vh,150px) var(--g) clamp(70px,10vh,120px)}
+#proyectos h2{margin:0 0 30px;font-weight:600;font-size:clamp(40px,6vw,104px);line-height:.88;letter-spacing:-.065em}
+#proyectos h2 .hand{font-size:.34em;letter-spacing:0;display:inline-block;transform:rotate(-3deg);margin-left:.4em;color:var(--mute)}
+.ixw{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,4vw,70px);align-items:start}
+.ix{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.ix li{position:relative;z-index:0}
+.ix a{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,.9fr) 24px;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);transition:color .3s,padding .5s var(--ease)}
+.ix a::after{content:'';position:absolute;inset:0;background:var(--ac);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.ix a:hover,.ix a:focus-visible{padding-left:14px;padding-right:14px}
+.ix a:hover::after,.ix a:focus-visible::after{transform:scaleY(1)}
+.ix a:hover .kk,.ix a:hover .r,.ix a:hover .n,.ix a:focus-visible .kk,.ix a:focus-visible .r{color:inherit}
+.ix li.dk a:hover,.ix li.dk a:focus-visible{color:#fff}
+.ix .n{font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute);transition:color .3s}
+.ix .t{display:block;font-size:clamp(22px,2.1vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1;transition:transform .5s var(--ease)}
+.ix .t::before{content:'';display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--ac);margin-right:0;vertical-align:.2em;transform:scale(0);width:0;transition:transform .4s var(--ease),width .4s var(--ease),margin .4s var(--ease)}
+.ix .r{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.ix .kk{font-size:14px;line-height:1.3;color:var(--mute)}
+.ix .go{justify-self:end;opacity:.35;transition:transform .5s var(--ease),opacity .3s}
+.ix .star{font:400 20px/1.15 var(--hand);margin-left:10px;white-space:nowrap;letter-spacing:0;font-weight:400}
+.ix a.on:not(:hover) .t::before{transform:scale(1);width:.32em;margin-right:.3em}
+.ix a:hover .n,.ix a.on .n{color:var(--ink)}.ix a:hover .go,.ix a.on .go{opacity:1;transform:translateX(-4px)}
+.ix:hover a:not(:hover) .t{color:#b9b9b9}
+.ixs{position:sticky;top:96px;margin:0}
+.ixs .fr{position:relative;height:min(62svh,44vw);background:#f4f4f4;overflow:hidden}
+.ixs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}
+.ixs img.on{opacity:1}
+.ixs figcaption{margin-top:14px;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.ixs figcaption b{font:400 24px/1.15 var(--hand);-webkit-text-stroke:.4px currentColor}
+.ixs figcaption span{font-size:13px;color:var(--mute);white-space:nowrap}
+@media(max-width:900px){.ixw{grid-template-columns:1fr}.ixs{display:none}.ix a{grid-template-columns:36px minmax(0,1fr) 24px;gap:6px 12px}.ix .kk{grid-column:2/3}.ix .go{grid-row:1;grid-column:3}}
+</style>
+<section id="proyectos" aria-labelledby="hp">
+  <p class="k" data-en="(Index)">(Índice)</p>
+  <h2 id="hp" data-en="All the projects<span class=&quot;hand&quot;>in case you’re in a hurry</span>">Todos los proyectos<span class="hand">por si tienes prisa</span></h2>
+  <div class="ixw"><ol class="ix" id="ix"></ol>
+  <figure class="ixs" id="ixs" aria-hidden="true"><div class="fr"><img alt=""><img alt=""></div><figcaption><b></b><span></span></figcaption></figure></div>
+</section>
+
+
+<style>
+#galeria{position:relative;height:640vh;background:#0a0a0a;color:#f2f2f2}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1100px}
+.world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.pho{position:absolute;left:50%;top:50%;margin:0;width:var(--w);transform-style:preserve-3d;will-change:transform,opacity}
+.pho button{all:unset;display:block;cursor:pointer;width:100%}
+.pho img{width:100%;height:auto;filter:brightness(.86);transition:filter .5s,transform .8s var(--ease)}
+.pho figcaption{position:absolute;left:0;top:100%;margin-top:10px;font:400 22px/1.15 var(--hand);color:#cfcfcf;opacity:0;transition:opacity .4s;white-space:nowrap}
+.pho figcaption small{display:block;font:500 12px/1.4 var(--sans,inherit);font-family:'Inter Tight',system-ui,sans-serif;color:#dff700;margin-top:4px;letter-spacing:.01em}
+.chap{position:absolute;left:50%;top:50%;width:min(84vw,1100px);font-weight:600;font-size:clamp(56px,10vw,170px);line-height:.86;letter-spacing:-.065em;color:#f2f2f2;pointer-events:none;will-change:transform,opacity}
+.chap span{display:block;font:400 clamp(22px,2vw,30px)/1 var(--hand);letter-spacing:0;color:#dff700;margin-bottom:.3em;transform:rotate(-2deg)}
+.close .next{display:inline-block;margin-top:34px;padding:14px 22px;border-radius:99px;background:#dff700;color:#0a0a0a;font-weight:600;font-size:17px;pointer-events:none;transition:transform .4s var(--ease)}
+.close.on .next,.calm .close .next{pointer-events:auto}
+.close .next:hover{transform:translateY(-3px) rotate(-1deg)}
+#lb .row #lbg{background:#dff700;color:#0a0a0a;border-radius:99px;padding:8px 16px;font-weight:600}
+.world.hov .pho:not(:hover) img{filter:brightness(.35)}
+.pho:hover img,.pho:focus-within img{filter:none;transform:scale(1.05)}
+.pho:hover figcaption,.pho:focus-within figcaption{opacity:1}
+.gintro{position:absolute;left:var(--g);right:var(--g);bottom:26px;z-index:5;pointer-events:none;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
+.gintro h2{margin:0;font-weight:600;font-size:clamp(46px,8vw,150px);line-height:.88;letter-spacing:-.065em}
+.gintro p{margin:0;font-size:13px;color:#9a9a9a;max-width:280px;text-align:right}
+.close{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 max(5vw,20px);z-index:6;pointer-events:none;opacity:0}
+.close p{margin:0;font-weight:600;font-size:clamp(34px,5vw,90px);line-height:.95;letter-spacing:-.055em;max-width:1200px}
+.close p span{color:#6e6e6e}
+.close .hand{display:block;margin-top:26px;font-size:clamp(24px,2vw,32px);color:#dff700;transform:rotate(-2deg)}
+@media(max-width:760px){.gintro{grid-template-columns:1fr}.gintro p{text-align:left}}
+.calm #galeria{height:auto;padding:110px var(--g) 80px}
+.calm .stage{position:static;height:auto;overflow:visible;perspective:none}
+.calm .world{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;align-items:center;transform:none!important;opacity:1!important}
+.calm .pho{position:relative;left:auto;top:auto;width:auto;transform:none!important;opacity:1!important;pointer-events:auto!important;visibility:visible!important}
+.calm .gintro{position:static;margin-bottom:40px}
+.calm .chap{position:static;grid-column:1/-1;width:auto;transform:none!important;opacity:1!important;visibility:visible!important;font-size:clamp(40px,6vw,80px);margin-top:30px}
+.calm .pho figcaption{position:static;opacity:1;white-space:normal}
+.calm .close{position:static;opacity:1!important;margin-top:80px}
+</style>
+<section id="galeria" aria-labelledby="h3">
+  <div class="stage">
+    <div class="world" id="world"></div>
+    <div class="gintro" id="gintro"><h2 id="h3" data-en="How I work,<br>behind the credits">Cómo trabajo,<br>fuera de cámara</h2><p data-en="Five steps, almost always in this order. Tap a photo to see it bigger and find out which project it comes from. Keep scrolling.">Cinco pasos, casi siempre en este orden. Toca una foto para verla en grande y saber de qué proyecto es. Sigue bajando.</p></div>
+    <div class="close" id="close"><div><p data-en="This isn’t everything I can do. <span>It’s everything I’ve thought of doing so far.</span>">Esto no es todo lo que sé hacer. <span>Es todo lo que se me ha ocurrido hacer hasta ahora.</span></p><span class="hand" data-en="(for now)">(de momento)</span><a class="next" href="#yo" data-en="And now, who’s behind all this ↓">Y ahora, quién está detrás de todo esto ↓</a></div></div>
+  </div>
+</section>
+
+<style>
+#yo{overflow-x:clip;padding:clamp(100px,14vh,170px) var(--g) clamp(70px,10vh,120px);border-bottom:1px solid var(--line)}
+#yo>.k,#proyectos>.k{font-size:13px;color:var(--mute);margin:0 0 28px}
+.yo-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);align-items:start}
+.yo-foto{margin:0;position:relative;transform:rotate(-2.2deg);background:#fff;padding:14px 14px 64px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 0 0 1px #eee;max-width:460px;transition:transform .8s var(--ease)}
+.yo-foto:hover{transform:rotate(0deg) scale(1.01)}
+.yo-foto img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.yo-foto figcaption{position:absolute;left:18px;right:18px;bottom:16px;font:400 24px/1.15 var(--hand)}
+.yo-foto .tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;translate:-50% 0;rotate:3deg;background:rgba(245,24,118,.55)}
+.yo-txt h2{margin:0 0 26px;font-weight:600;font-size:clamp(28px,2.8vw,48px);line-height:1.04;letter-spacing:-.045em}
+.yo-txt h2 span{color:#b5b5b5}
+.yo-txt p{margin:0 0 14px;font-size:17px;line-height:1.5;max-width:58ch}
+.yo-fun{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 28px;margin-top:clamp(70px,10vh,120px)}
+.yo-fun h3{margin:0 0 4px;font-size:13px;font-weight:400;color:var(--mute)}
+.yo-fun .hint{color:#f51876;font:400 22px/1.15 var(--hand);display:block;margin-bottom:18px;transform:rotate(-1.5deg)}
+.f-cards{grid-column:1/-1;margin-bottom:clamp(30px,6vw,90px)}
+.hand7{position:relative;height:clamp(250px,24vw,330px);display:flex;justify-content:center;align-items:flex-end;perspective:1400px}
+.kc{position:relative;width:clamp(120px,12vw,170px);aspect-ratio:5/7;margin:0 -16px;border:0;padding:0;background:none;transform-origin:50% 120%;rotate:calc(var(--k) * 7deg);translate:0 calc(var(--k) * var(--k) * 4px);transition:rotate .6s var(--ease),translate .6s var(--ease);cursor:pointer;z-index:1}
+.kc:hover,.kc.up{translate:0 -40px;z-index:3}
+.kc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.kc.up .in{transform:rotateY(180deg)}
+.kc{container-type:inline-size}
+.kc .fa,.kc .ba{position:absolute;inset:0;border-radius:12px;overflow:hidden;backface-visibility:hidden;box-shadow:0 0 0 1px #e4e4e4,0 18px 30px -18px rgba(0,0,0,.4);background:#fff;display:flex;flex-direction:column;justify-content:center;padding:9cqw;text-align:left}
+.kc .fa b{position:absolute;left:8cqw;top:7cqw;font-size:15cqw;line-height:.9;font-weight:600;color:var(--c)}
+.kc .fa b small{display:block;font-size:12cqw}
+.kc .fa .sx{position:absolute;right:8cqw;bottom:7cqw;rotate:180deg;font-size:15cqw;line-height:.9;font-weight:600;color:var(--c)}
+.kc .fa span{font-size:9.6cqw;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:10cqw 2cqw 0;overflow-wrap:break-word;hyphens:none}
+.kc .ba{transform:rotateY(180deg);background:var(--c);color:#0a0a0a;justify-content:flex-start;gap:6px}
+.kc .ba em{font:400 13cqw/1.15 var(--hand);font-style:normal;margin-bottom:4px}
+.kc .ba i{font-style:normal;font-size:9.5cqw;overflow-wrap:break-word;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kc .ba i[data-open]{cursor:pointer}
+.f-stamps{grid-column:1/7}.f-lang{grid-column:7/-1}.f-tools{grid-column:1/-1}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,60px);border-top:1px solid var(--ink);padding-top:22px}
+.facts ul{list-style:none;margin:14px 0 0;padding:0}
+.facts li{padding:11px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.3;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.facts li span{color:var(--mute);font-size:14px;text-align:right}
+.facts li b{font-weight:500}
+@media(max-width:860px){.facts{grid-template-columns:1fr}}
+.stamps{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center}
+.stp{width:clamp(150px,13vw,190px);aspect-ratio:1;border-radius:50%;border:3px double var(--c);color:var(--c);display:grid;place-items:center;text-align:center;padding:22px;rotate:var(--r);margin-right:-14px;mix-blend-mode:multiply;transition:rotate .6s var(--ease),scale .6s var(--ease);background:radial-gradient(circle,transparent 60%,rgba(255,255,255,.4))}
+.stp:hover{rotate:0deg;scale:1.06}
+.stp b{display:block;font-size:clamp(18px,1.6vw,24px);letter-spacing:.06em;font-weight:700;line-height:1}
+.stp span{display:block;font-size:12px;line-height:1.25;margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+.stp i{display:block;font:400 18px/1.15 var(--hand);font-style:normal;margin-top:6px;text-transform:none;letter-spacing:0}
+.bubs{display:grid;gap:14px;justify-items:start}
+.bub{position:relative;background:var(--c);border-radius:22px;padding:14px 20px;font-size:clamp(22px,2vw,30px);font-weight:600;letter-spacing:-.03em;display:flex;align-items:baseline;gap:14px;transform-origin:left bottom;transition:transform .5s var(--ease)}
+.bub:hover{transform:rotate(-2deg) scale(1.04)}
+.bub::after{content:'';position:absolute;left:18px;bottom:-9px;width:18px;height:18px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+.bub small{font-size:13px;font-weight:500;letter-spacing:0}
+.bub:nth-child(2){margin-left:40px}.bub:nth-child(3){margin-left:12px}
+/* pegatinas de vinilo: borde troquelado, brillo, arruguitas y una esquina que se levanta */
+.lid{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --crease:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='3' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+ position:relative;max-width:800px;aspect-ratio:16/10.4;border-radius:26px;background:var(--grain),#0a0a0a;box-shadow:0 40px 70px -40px rgba(0,0,0,.6),inset 0 0 0 2px #1f1f1f;margin-top:6px;touch-action:none}
+.lid::before{content:'SGH';position:absolute;left:50%;top:50%;translate:-50% -50%;font:400 clamp(30px,4vw,52px)/1 var(--hand);color:#ffffff1a}
+.stk{position:absolute;left:var(--x);top:var(--y);rotate:var(--r);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;color:#0a0a0a;line-height:1;transition:scale .3s var(--ease);
+ filter:drop-shadow(3.5px 0 0 #fff) drop-shadow(-3.5px 0 0 #fff) drop-shadow(0 3.5px 0 #fff) drop-shadow(0 -3.5px 0 #fff) drop-shadow(0 0 .6px #9a9a9a) drop-shadow(0 1.5px 1px rgba(0,0,0,.45)) drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.stk:hover{scale:1.03}
+.stk.drag{cursor:grabbing;scale:1.07;z-index:5}
+.stk .sk{position:relative;display:block;overflow:hidden;background:var(--grain),var(--c)}
+/* brillo del vinilo y arruguitas del papel */
+.stk .sk::before{content:'';position:absolute;inset:0;background:var(--crease);background-size:cover;mix-blend-mode:soft-light;opacity:.55;pointer-events:none}
+.stk .sk::after{content:'';position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 42%,rgba(255,255,255,.05) 50%,transparent 58%);transform:translateX(-12%);transition:transform .9s var(--ease);pointer-events:none}
+.stk:hover .sk::after{transform:translateX(12%)}
+/* esquina que se despega */
+.stk .peel{position:absolute;right:-1px;top:-1px;width:0;height:0;background:linear-gradient(225deg,#f6f6f6 0 46%,#cfcfcf 50%,transparent 52%);filter:drop-shadow(-2px 2px 2px rgba(0,0,0,.25));transition:width .35s var(--ease),height .35s var(--ease);z-index:2;border-bottom-left-radius:5px}
+.stk:hover .peel,.stk.lift .peel{width:26px;height:26px}
+.stk.lift:hover .peel{width:34px;height:34px}
+/* la familia «HOLA, …» */
+.s-tag .sk{border-radius:14px;padding:8px 8px 9px;width:clamp(190px,22vw,262px)}
+.s-tag .hd{display:block;color:var(--hc,#fff);font-weight:800;font-size:clamp(11px,1.05vw,14px);letter-spacing:.09em;padding:4px 8px 8px;position:relative;z-index:1}
+.s-tag .in{display:block;position:relative;z-index:1;background:#fdfdfb;border-radius:6px;padding:10px 12px;font:400 clamp(19px,1.9vw,26px)/1.1 var(--hand);-webkit-text-stroke:.5px currentColor;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.s-tag .in em{display:block;font:700 10px/1.2 'Inter Tight',sans-serif;letter-spacing:.1em;font-style:normal;text-transform:uppercase;color:#777;-webkit-text-stroke:0;margin-top:6px}
+.s-tag.w2 .sk{width:clamp(170px,19vw,230px)}
+/* sello redondo con el título */
+.s-smile .sk{width:clamp(118px,12.5vw,165px);aspect-ratio:1;border-radius:50%}
+.s-smile svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.s-smile text{font:800 11.5px/1 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.stk .tip{position:absolute;left:50%;top:calc(100% + 12px);translate:-50% 0;rotate:calc(var(--r) * -1);background:#fff;color:#0a0a0a;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:500;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);display:none;z-index:6;cursor:default;text-align:left;line-height:1.3;letter-spacing:0}
+.stk.open .tip{display:block}.stk.open{z-index:7}
+.stk .tip b{display:block;font:400 18px/1.1 var(--hand);margin-bottom:4px;color:#0a0a0a}
+.stk .tip i{display:block;font-style:normal;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 0}
+@media(max-width:560px){.lid{aspect-ratio:4/5}.stk{left:var(--mx);top:var(--my)}.stk .tip{left:-6px;translate:0 0;white-space:normal;width:min(70vw,260px)}.s-tag .sk{width:196px}.s-tag.w2 .sk{width:170px}.s-tag .in{font-size:18px}.s-smile .sk{width:108px}}
+.calm .stk,.calm .stk .sk::after{transition:none}
+/* decoración (solo en pantallas anchas) */
+.s-burst .sk{width:clamp(96px,10vw,132px);aspect-ratio:1;display:grid;place-items:center;clip-path:polygon(50% 0%,58% 18%,75% 6%,74% 26%,94% 22%,84% 40%,100% 50%,84% 60%,94% 78%,74% 74%,75% 94%,58% 82%,50% 100%,42% 82%,25% 94%,26% 74%,6% 78%,16% 60%,0% 50%,16% 40%,6% 22%,26% 26%,25% 6%,42% 18%)}
+.s-burst b{position:relative;z-index:1;font:400 clamp(15px,1.5vw,20px)/1 'Dela',sans-serif;rotate:-12deg}
+.s-slate .sk{border-radius:8px;padding:0 0 10px;width:clamp(140px,14vw,180px);color:#f2f2f2}
+.s-slate .bar{display:block;height:18px;background:repeating-linear-gradient(-45deg,#f2f2f2 0 12px,#0a0a0a 12px 24px);margin-bottom:9px}
+.s-slate .row{display:flex;justify-content:space-between;padding:0 12px;font-weight:800;font-size:11px;letter-spacing:.12em;position:relative;z-index:1}
+.s-slate .row+.row{margin-top:6px}.s-slate .row i{font:400 18px/1 var(--hand);font-style:normal;letter-spacing:0;-webkit-text-stroke:.4px currentColor}
+.s-oval .sk{border-radius:50%;padding:16px 26px;font:400 clamp(18px,1.8vw,24px)/1 var(--hand);-webkit-text-stroke:.5px currentColor;white-space:nowrap}
+.s-oval .sk span{position:relative;z-index:1}
+.s-spark .sk{width:clamp(42px,4.2vw,58px);aspect-ratio:1;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.s-heart .sk{width:clamp(46px,4.6vw,62px);aspect-ratio:1.1;clip-path:path('M31 56C14 44 2 34 2 19 2 9 10 2 19 2c6 0 10 3 12 8 2-5 6-8 12-8 9 0 17 7 17 17 0 15-12 25-29 37z');background-size:cover}
+@media(max-width:860px){.stk.dec{display:none}}
+.stk .ico{display:inline-grid;place-items:center;vertical-align:-.12em;margin-right:.35em}
+.stk .ico svg{width:1em;height:1em}
+@media(max-width:900px){.yo-top{grid-template-columns:1fr}.f-stamps,.f-lang{grid-column:1/-1}.kc{margin:0 -30px}.yo-foto{max-width:340px}}
+@media(max-width:560px){.hand7{height:auto;flex-wrap:wrap;gap:10px;padding:6px;justify-content:flex-start;align-items:stretch}.kc{width:calc(33.3% - 7px);margin:0;rotate:calc(var(--k) * 1.5deg);translate:0 0}.kc:hover,.kc.up{translate:0 -6px}}
+.calm .kc{rotate:0deg;translate:0 0;margin:0 4px}.calm .hand7{flex-wrap:wrap;height:auto;gap:12px}
+</style>
+<section id="yo" aria-labelledby="hy">
+  <p class="k" data-en="(About me)">(Sobre mí)</p>
+  <div class="yo-top">
+    <figure class="yo-foto"><span class="tape" aria-hidden="true"></span><img src="img/sara-florencia.webp" alt="Sara en Florencia, con el Ponte Vecchio detrás, gafas de sol y un jersey de punto, haciendo los cuernos con las manos" data-en-alt="Sara in Florence with the Ponte Vecchio behind her, wearing sunglasses and a knitted jumper, making rock horns with her hands" loading="lazy"><figcaption data-en="Florence, practising my Italian. Piano piano.">Florencia, practicando el italiano. Piano piano.</figcaption></figure>
+    <div class="yo-txt">
+      <h2 id="hy" data-en="My favourite part of a project is the beginning, when we’re still deciding what we want to say <span>and suddenly an idea shows up that makes us say “okay, let’s do that”.</span>">La parte que más me gusta de un proyecto es el principio, cuando todavía estamos decidiendo qué queremos contar <span>y de repente aparece una idea que nos hace decir «vale, hagamos eso».</span></h2>
+      <p data-en="I’m Sara González Hidalgo and I’m in my fourth year of Audiovisual Communication at the University of Málaga.">Soy Sara González Hidalgo y estoy en cuarto de Comunicación Audiovisual en la Universidad de Málaga.</p>
+      <p data-en="Sometimes that idea ends up as a script. Other times I end up learning to code because I want someone to be able to play the video game I’ve imagined.">A veces esa idea acaba en un guion. Otras veces acabo aprendiendo a programar porque quiero que alguien pueda jugar al videojuego que me he imaginado.</p>
+      <p data-en="And once a project is done, there’s another part I really enjoy: going out and telling people about it. I’ve hosted shows at university, and once a friend and I put on a mentalism show in front of more than a hundred people. A deck of cards came out of that too, although that came later.">Y, cuando un proyecto ya está hecho, hay otra parte que disfruto mucho: salir a contarlo. He presentado programas en la universidad y una vez hice un espectáculo de mentalismo con una amiga delante de más de cien personas. De aquello también salió una baraja, aunque eso vino después.</p>
+      <p data-en="I studied on exchange at Agnes Scott College, in Atlanta, and there I filmed and edited my first piece on my own, from start to finish. Since then, when something makes me curious, I find it very hard not to try it and see how it turns out.">Estudié de intercambio en Agnes Scott College, en Atlanta, y allí rodé y monté por mi cuenta mi primera pieza de principio a fin. Desde entonces, cuando algo me da curiosidad, me cuesta bastante quedarme con las ganas de ver cómo quedaría.</p>
+    </div>
+  </div>
+  <div class="yo-fun">
+    <div class="f-cards"><h3 data-en="(What I’m good at)">(Lo que se me da bien)</h3><span class="hint" data-en="pick a card, any card">elige una carta, cualquier carta</span><div class="hand7" id="hand7"></div></div>
+    <div class="f-stamps"><h3 data-en="(Where I’ve studied)">(Dónde he estudiado)</h3><span class="hint" data-en="my passport stamps">los sellos del pasaporte</span>
+      <div class="stamps">
+        <div class="stp" style="--c:#3f22ec;--r:-8deg"><div><b>MÁLAGA</b><span data-en="University of Málaga">Universidad de Málaga</span><i data-en="Audiovisual Communication, 4th year">Comunicación Audiovisual, 4.º</i></div></div>
+        <div class="stp" style="--c:#f51876;--r:6deg"><div><b>ATLANTA</b><span>Agnes Scott College · ISEP</span><i data-en="I studied there on exchange">estudié allí de intercambio</i></div></div>
+        <div class="stp" style="--c:#03a873;--r:-3deg"><div><b data-en="LISBON">LISBOA</b><span>ISCSP · Erasmus BIP</span><i data-en="health and wellbeing at work">salud y bienestar en el trabajo</i></div></div>
+      </div></div>
+    <div class="f-lang"><h3 data-en="(Languages)">(Idiomas)</h3><span class="hint" data-en="how I say hello, depending on where I am">cómo saludo según dónde esté</span>
+      <div class="bubs"><div class="bub" style="--c:#dff700">¡Hola! <small data-en="native">nativo</small></div><div class="bub" style="--c:#f4b5de">Hi there! <small>C1</small></div><div class="bub" style="--c:#ff8326">Ciao… piano piano <small>A2</small></div></div></div>
+    <div class="f-tools"><h3 data-en="(What I work with)">(Con qué trabajo)</h3><span class="hint" data-en="my laptop. move the stickers, or tap one to see where it shows up">mi portátil. mueve las pegatinas o toca una para ver dónde sale</span>
+      <div class="lid" id="tools"></div></div>
+  </div>
+</section>
+
+<style>
+#hola{padding:clamp(90px,14vh,160px) var(--g) 26px;min-height:80svh;display:flex;flex-direction:column;justify-content:space-between;gap:60px}
+#hola .k{font-size:13px;color:var(--mute);margin:0 0 18px}
+#hola h2{margin:0;font-weight:600;font-size:clamp(56px,13vw,240px);line-height:.85;letter-spacing:-.07em}
+#hola h2 a{display:inline-block;position:relative}
+#hola h2 a::after{content:'';position:absolute;left:0;right:0;bottom:.04em;height:.06em;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .7s var(--ease)}
+#hola h2 a:hover::after{transform:scaleX(1);transform-origin:left}
+#hola .hand{font-size:clamp(24px,2vw,32px);display:inline-block;transform:rotate(-2deg);margin-top:14px}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;font-size:13px}
+.fgrid p{margin:0 0 6px;color:var(--mute)}
+.fgrid a,.fgrid button{display:block;background:none;border:0;padding:2px 0;text-align:left;font-size:13px}
+.fgrid a:hover,.fgrid button:hover{text-decoration:underline}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+</style>
+<section id="hola" aria-labelledby="hh">
+  <div><p class="k" data-en="(Contact)">(Contacto)</p><h2 id="hh"><a href="mailto:sara04gh@gmail.com" data-en="Shall we talk?">¿Hablamos?</a></h2><span class="hand" data-en="if you have an unusual idea, even better">si tienes una idea fuera de lo común, mejor todavía</span></div>
+  <div class="fgrid">
+    <div><p data-en="(Email)">(Correo)</p><a href="mailto:sara04gh@gmail.com">sara04gh@gmail.com</a><button id="copy" data-en="Copy">Copiar</button></div>
+    <div><p data-en="(Social)">(Redes)</p><a href="https://instagram.com/saraghidalgo">Instagram</a></div>
+    <div><p data-en="(Where)">(Dónde)</p><span data-en="Málaga, Spain">Málaga, España</span></div>
+    <div><p data-en="(Now)">(Ahora)</p><span data-en="Fourth year of Audiovisual Communication, UMA">Cuarto de Comunicación Audiovisual, UMA</span></div>
+  </div>
+</section>
+
+<style>
+#cs{position:fixed;inset:0;z-index:80;background:#fff;overflow-y:auto;opacity:0;transition:opacity .45s}
+#cs.in{opacity:1}#cs[hidden]{display:none}
+.cs-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);padding:84px var(--g) 80px}
+.cs-hero{position:sticky;top:84px;align-self:start}
+.cs-hero>img.paper{box-shadow:0 0 0 1px #ececec,0 24px 50px -30px rgba(0,0,0,.3)}
+.cs-hero>img,.cs-hero>video{width:100%;max-height:calc(100svh - 200px);object-fit:contain;object-position:left top}
+.cs-strip{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.cs-strip button{flex:none;height:64px;padding:0;border:0;background:none;opacity:.4;transition:opacity .3s}
+.cs-strip button[aria-current=true],.cs-strip button:hover{opacity:1}
+.cs-strip img{height:100%;width:auto}
+.cs-txt{padding-top:8px}
+.cs-txt .k{font-size:13px;color:var(--mute);margin:0 0 14px}
+.cs-txt h2{margin:0;font-weight:600;font-size:clamp(40px,4.8vw,84px);line-height:.9;letter-spacing:-.06em}
+.cs-txt .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 0;font-size:13px}
+.cs-txt .meta i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:7px}
+.cs-txt .story{margin:36px 0 0;display:grid;gap:16px}
+.cs-txt .story p{margin:0;font-size:18px;line-height:1.5;max-width:58ch}
+.cs-txt .story p:first-child{font-size:clamp(21px,1.7vw,26px);line-height:1.3;letter-spacing:-.02em}
+.cs-txt dl{margin:34px 0 0;display:grid;gap:20px;border-top:1px solid var(--line);padding-top:22px}
+.cs-txt dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px}
+.cs-txt dt{font-size:13px;color:var(--mute)}
+.cs-txt dd{margin:0;font-size:16px;line-height:1.5;max-width:56ch}
+.cs-txt .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.actv video{width:100%;margin-top:18px;border-radius:6px;background:#000;max-height:70svh}
+.cs-txt .acts{margin-top:24px}
+.reels{margin-top:40px;border-top:1px solid var(--line);padding-top:22px}
+.reels h3{margin:0;font-size:clamp(26px,2.4vw,38px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.reels .rk{margin:8px 0 18px;color:var(--mute);font-size:14px}
+.rl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rl figure{margin:0}.rl video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#0a0a0a;border-radius:8px;display:block}
+.rl figcaption{margin-top:8px;font-size:14px;line-height:1.25}.rl figcaption b{display:block;font-weight:600}.rl figcaption span{color:var(--mute);font-size:13px}
+@media(max-width:560px){.rl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cs-txt .note{font:400 28px/1.15 var(--hand);transform:rotate(-2deg);display:inline-block;margin-top:30px}
+.cs-txt>*{opacity:0;translate:0 20px;transition:opacity .7s var(--ease),translate .8s var(--ease)}
+#cs.in .cs-txt>*{opacity:1;translate:0 0}
+#cs.in .cs-txt>*:nth-child(2){transition-delay:.05s}#cs.in .cs-txt>*:nth-child(3){transition-delay:.1s}#cs.in .cs-txt>*:nth-child(n+4){transition-delay:.16s}
+.x{position:fixed;top:12px;right:var(--g);z-index:85;background:#fff;border:0;font-size:13px;padding:8px 0}
+.x:hover{text-decoration:line-through}
+.flipghost{position:fixed;z-index:95;object-fit:cover;pointer-events:none}
+@media(max-width:860px){.cs-wrap{grid-template-columns:1fr;padding-top:64px}.cs-hero{position:static}.cs-txt dl div{grid-template-columns:1fr;gap:4px}}
+/* Costa Rica: el cartel */
+.crx{position:relative}
+.crx .poster{all:unset;display:block;position:relative;cursor:pointer;width:min(100%,520px)}
+.crx .poster img{width:100%;box-shadow:0 30px 60px -30px rgba(0,0,0,.4);transition:transform .8s var(--ease)}
+.crx .poster:hover img{transform:rotate(-1deg) scale(1.01)}
+.crx .qr{position:absolute;left:39%;top:79%;width:22%;aspect-ratio:1;border-radius:6px;box-shadow:0 0 0 0 rgba(250,88,167,.7);animation:qr 2s infinite}
+@keyframes qr{70%{box-shadow:0 0 0 18px rgba(250,88,167,0)}100%{box-shadow:0 0 0 0 rgba(250,88,167,0)}}
+.crx .masc{position:absolute;right:-6%;bottom:-4%;width:34%;transform-origin:bottom center;animation:wave 3s ease-in-out infinite;pointer-events:none}
+@keyframes wave{50%{transform:rotate(4deg) translateY(-6px)}}
+.crx .say{position:absolute;right:28%;bottom:22%;background:#fff;border-radius:16px;padding:10px 14px;font:400 22px/1.15 var(--hand);box-shadow:0 10px 30px -10px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}
+.crx-opts[hidden]{display:none}.crx-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;max-width:520px}
+.crx-opts a,.crx-opts button{display:block;text-align:left;padding:16px 18px;border-radius:14px;border:0;background:#ff8326;color:#0a0a0a;transition:transform .4s var(--ease)}
+.crx-opts button{background:#dff700}
+.crx-opts a:hover,.crx-opts button:hover{transform:translateY(-3px)}
+.crx-opts b{display:block;font-size:17px;font-weight:600}
+.crx-opts span{font-size:13px}
+.crx-video{margin-top:16px;max-width:520px}
+.crx-video video{width:100%;background:#000}
+.cr-id{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.cr-id figure{margin:0;background:#f4f4f4;display:grid;place-items:center;padding:14px;min-height:150px}
+.cr-id figure.full{grid-column:1/-1}
+.cr-id img{max-height:220px;width:auto}
+.cr-id figcaption{font-size:12px;color:var(--mute);margin-top:8px;justify-self:start}
+/* baraja */
+.deck{position:relative;background:#f5f5f3;border-radius:18px;padding:22px;min-height:clamp(360px,56vh,560px);overflow:hidden}
+.deck .table{position:relative;height:clamp(300px,46vh,470px);perspective:1400px}
+.card3{position:absolute;left:0;top:50%;width:var(--cw);aspect-ratio:316/440;transform-style:preserve-3d;transition:transform .9s var(--ease);cursor:pointer}
+.card3 .f,.card3 .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:6%;overflow:hidden;box-shadow:0 14px 30px -14px rgba(0,0,0,.45);background:#fff}
+.card3 .f{transform:rotateY(180deg)}
+.card3 img{width:100%;height:100%;object-fit:cover}
+.pile{position:absolute;left:0;top:50%;width:var(--cw);aspect-ratio:316/440;translate:0 -50%;z-index:1;border:0;padding:0;background:none}
+.pile i{position:absolute;inset:0;border-radius:6%;background:url(img/cartas/reverso.webp) center/cover;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.pile i:nth-child(1){transform:translate(4px,4px)}.pile i:nth-child(2){transform:translate(2px,2px)}
+.dk-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.dk-ctrl .hand{font-size:26px;margin-left:6px}
+/* juego / revista */
+#play{position:fixed;inset:0;z-index:90;background:#0a0a0a;display:grid;grid-template-rows:auto 1fr}
+#play[hidden]{display:none}
+#play .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--g);color:#fff;font-size:13px}
+#play .bar div{display:flex;gap:18px}
+#play .bar button,#play .bar a{background:none;border:0;color:#fff;font-size:13px;padding:6px 0}
+#play iframe{width:100%;height:100%;border:0;background:#0a0a0a}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.97);display:grid;grid-template-rows:1fr auto;place-items:center;padding:64px 16px 22px;color:#fff;font-size:13px}
+#lb[hidden]{display:none}
+#lb img{max-height:78svh;max-width:min(1200px,100%);object-fit:contain}
+#lb .row{display:flex;gap:22px;align-items:center}
+#lb .row button{background:none;border:0;color:inherit;font-size:13px;padding:8px}
+#lb .x{background:none;color:#fff}
+</style>
+<div id="cs" hidden role="dialog" aria-modal="true" aria-labelledby="cs-t"></div>
+<div id="play" hidden role="dialog" aria-modal="true" aria-label="Proyecto a pantalla completa"><div class="bar"><span id="playt"></span><div><a id="playn" href="#" target="_blank" rel="noopener" data-en="Open in a new tab">Abrir en otra pestaña</a><button id="playx" data-en="Close">Cerrar</button></div></div><iframe id="playf" title="Proyecto" allow="autoplay; fullscreen"></iframe></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="x" id="lbx" data-en="Close">Cerrar</button><img id="lbi" alt=""><div class="row"><button id="lbp" data-en="Previous">Anterior</button><span id="lbc"></span><button id="lbg" hidden></button><button id="lbn" data-en="Next">Siguiente</button></div></div>
+
+<script src="lib/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fine=matchMedia('(pointer:fine)').matches;
+const src=n=>`img/${n}.webp`;
+/* ---------- idioma: español por defecto, inglés con el botón EN ---------- */
+let L='es';try{L=localStorage.getItem('sgh-lang')||L;}catch(e){}if(/sgh-lang=en/.test(window.name))L='en';if(/sgh-lang=es/.test(window.name))L='es';
+const tr=(es,en)=>L==='en'?en:es;
+root.lang=L;if(L==='en')document.title='This is happening in my head';
+$$('[data-en]').forEach(el=>{if(L==='en')el.innerHTML=el.dataset.en;});
+$$('[data-en-alt]').forEach(el=>{if(L==='en')el.alt=el.dataset.enAlt;});
+$$('[data-en-aria]').forEach(el=>{if(L==='en')el.setAttribute('aria-label',el.dataset.enAria);});
+$$('[data-en-title]').forEach(el=>{if(L==='en')el.title=el.dataset.enTitle;});
+{const b=$('#lang');b.textContent=L==='en'?'ES':'EN';b.setAttribute('aria-label',L==='en'?'Ver la página en español':'Read this page in English');
+ b.addEventListener('click',()=>{const n=L==='en'?'es':'en';try{localStorage.setItem('sgh-lang',n);}catch(e){}window.name='sgh-lang='+n;try{sessionStorage.setItem('sgh-y',String(scrollY));}catch(e){}location.reload();});}
+try{const y=sessionStorage.getItem('sgh-y');if(y!==null){sessionStorage.removeItem('sgh-y');addEventListener('load',()=>scrollTo(0,+y));}}catch(e){}
+const AR={"sheet-cancelled":.7072,"sheet-laura":.7072,"sheet-uma":.7072,"sheet-interfaz":.7072,"sheet-iam":.7072,"sheet-marcos":.7072,"sheet-manual":.7072,"cancel-home":1.6,"cancel-phone":1.5988,"cancel-room":1.5988,"cancel-select":1.5988,"cr-sebusca":.7071,"cr-poster-volcan":.8,"cr-poster-bici":.8,"cr-poster-playa":.8,"laura-cover":1.4146,"laura-sinopsis":1.413,"laura-01":1.413,"laura-p10":1.413,"carta-chisteras-q":.7191,"agencia-guion-1":.7079,"agencia-guion-2":.7079,"uma-rover":.5627,"uma-lab":.5627,"uma-pan":.5627,"interfaz":1.7742,"iam-sea":1.7778,"iam-stage":1.7778,"podcast":1.4986,"manual":1.7333,"sheet-ideas":.7116,"sheet-clock":.7072,"clock-trivial":.6664,"ideas-mmm":.75,"ideas-beautylab":1.3333};
+const WEBAR='https://sara04gh.github.io/costa-rica-ar/Mupi_AR_web/inicio.html';
+
+/* ---------- proyectos (orden de la cinta) ---------- */
+const P=[
+ {id:'cancelled',rol:'Ideé y programé el videojuego',n:'Cancelled',t:'CANCELLED',k:'Videojuego web',ac:'#fa58a7',ann:'para hacerlo, aprendí a programar',hero:'sheet-cancelled',tags:['Idea','Programación','Narrativa'],
+  img:['cancel-home','cancel-select','cancel-room','cancel-phone'],
+  story:['Lo primero que te pregunta el juego es a quién vas a salvar: a Jessica, exconcursante de Love Ibiza, o a Kelly, que acaba de casarse con un cantante famoso. A partir de ahí, cada mensaje que contestas en el móvil sube o baja tu reputación, tu popularidad y las marcas que quieren trabajar contigo.',
+   'Quería hablar de la cancelación sin dar un sermón, y lo mejor que se me ocurrió fue ponerte a ti a decidir. Hay dilemas que parecen pequeños y no lo son: aceptar la campaña de ANIMA BEAUTY, que paga muchísimo pero está acusada de experimentar con animales, o quedarte con una marca pequeña de cremas. En la historia de Kelly, el juego te obliga a abrirte una cuenta anónima: ganar seguidores es fácil; mantener el secreto, no tanto.',
+   'Hubo una versión en la que los chats los contestaba un modelo de inteligencia artificial que creé yo: entendía lo que escribías y te respondía en consecuencia, en lugar de tirar de respuestas ya escritas. Al final no lo incluimos, porque el juego perdía su sentido. Me costó dejarlo fuera, pero aprender también es saber dejar una idea.'],
+  hice:'Se me ocurrió la idea y construí el juego entero. No sabía programar, así que aprendí sobre la marcha: el móvil con los chats, los cotilleos, el diario, el guardado automático y los sonidos. También creé el modelo de IA que respondía a los mensajes, aunque no llegó a la versión final.',
+  res:'Se juega en el navegador, aquí mismo. Ahora mismo tiene dos historias, la de Jessica y la de Kelly.',
+  acts:[{play:'cancelled/index.html',label:'Jugar a CANCELLED',title:'CANCELLED'}],note:'el amor es complicado. internet lo es más.'},
+ {id:'costarica',rol:'Dirección, estrategia y prototipo WebAR',n:'Costa Rica',t:'Esto está pasando en Costa Rica',k:'Campaña turística y prototipo WebAR',ac:'#ff8326',ann:'una campaña que solo te pide pararte',hero:'cr-sebusca',tags:['Dirección','Investigación','Estrategia','Diseño','WebAR'],team:'Con Julia Flores, Sofía García y Lucía Gil',
+  img:['cr-sebusca'],
+  story:['«Se busca gente que no haga nada.» Así arranca una campaña turística que solo te pide unos segundos: los que tardas en pararte delante de una ventana.',
+   'La idea salió de algo que nos pasa a todas: nos asomamos a miles de sitios desde una pantalla, pero cuando notas que al otro lado hay algo de lo que querrías formar parte, mirar ya no te basta. Así que diseñamos ventanas: mupis para campus y estaciones que, de lejos, enseñan imágenes en movimiento y, cuando te acercas, te cuentan una historia.',
+   'Para que no fuera otra postal, contactamos con gente de allí. La campaña la cuentan quienes viven en Costa Rica, y son ellos quienes eligen qué momentos enseñar: cultura, comida, naturaleza. La letra viene de los rótulos de Gerardo Picado, Mr. Masking, para que el titular tuviera fuerza de cartel de calle. Y luego está el sol con sombrero, que se coló en todas las piezas.'],
+  hice:'Dirigí la propuesta del equipo, llevé la investigación y la estrategia y colaboré en el diseño. Para que el jurado no tuviera que imaginarse el mupi, aprendí WebAR y monté el prototipo: das permiso a la cámara y la ventana aparece delante de ti.',
+  res:'Una propuesta para Costa Rica Lab con vídeo, carteles, folleto, el mupi en realidad aumentada y un plan de prueba piloto en la Universidad de Málaga. Todavía no se ha instalado en ningún sitio.',
+  acts:[{href:'https://sara04gh.github.io/costa-rica-ar/Mupi_AR_web/inicio.html',label:'Probar la demo WebAR ↗'},{video:'vid/costarica-pieza.mp4',label:'Ver vídeo de campaña'}],
+  note:'(sí, el título de este portfolio sale de aquí)'},
+ {id:'laura',rol:'Package con mi compañera · revista interactiva yo sola',n:'La otra Laura',t:'La otra Laura',k:'Package de cortometraje convertido en revista',ac:'#e8c93b',ann:'50 páginas que ahora se hojean',hero:'sheet-laura',tags:['Producción','Diseño editorial','Programación'],team:'Producción Audiovisual (UMA)',
+  img:['laura-cover','laura-sinopsis','laura-01','laura-p10'],
+  story:['Una nota anónima pegada en la nevera le dice a Natalia que no abra la puerta si está sola. Y entonces suena el timbre. Al otro lado está Laura, su compañera de piso, empapada, pidiendo que la deje entrar. La voz es idéntica; los recuerdos, no.',
+   'Ese es el corto de terror psicológico que preparamos en Producción Audiovisual. El package (equipo, sinopsis, localizaciones, plan de rodaje, presupuesto, financiación y comercialización) ocupaba casi cincuenta páginas, y un PDF así se cierra a la tercera. Así que lo convertí en una revista que se hojea en el navegador: arrastras la esquina, la página se dobla y pasa. Tiene índice, sonido y pantalla completa.'],
+  hice:'El package lo hicimos mi compañera y yo. Después lo convertí yo sola en revista interactiva y programé cómo se pasan las páginas.',
+  res:'Es lo que más me han comentado del portfolio. De hecho, hay gente que me ha escrito precisamente por esto.',
+  acts:[{play:'revista/index.html',label:'Hojear la revista',title:'La otra Laura · package'}],note:'pruébalo con las flechas del teclado'},
+ {id:'ideas',rol:'Idea, conceptos, textos y revista interactiva',n:'L’Oréal',t:'The Art of Having Ideas',k:'Revista-portfolio para una candidatura a L’Oréal',ac:'#c9e265',ann:'mi candidatura, en forma de revista',hero:'sheet-ideas',tags:['Concepto','Marketing','Diseño editorial','Programación'],
+  img:['sheet-ideas'],
+  story:['Para presentarme a L’Oréal podría haber mandado una lista ordenada de programas y adjetivos. Preferí hacer una revista: The Art of Having Ideas, número 001, con índice, páginas que se pasan y una carta de la editora al principio.',
+   'Dentro mezclo trabajo real y conceptos míos, y lo digo en cada página. Lo real: Clock Tower, la comunicación en la UMA y CANCELLED. Lo inventado: The Beauty Lab, una tienda efímera en la que eliges cómo te quieres sentir antes que un tono, y Made of Many Me’s, una campaña que sale de algo muy mío: el eyeliner que me hace parecer más despierta y el colorete, que es mi forma de llevar color encima.',
+   'La última página no se cierra: te deja elegir entre tres rutas creativas para la misma idea, porque una idea mejora cuando entra alguien más.'],
+  hice:'Todo: la idea de presentarme con una revista, los dos conceptos de campaña, los textos y la revista interactiva.',
+  res:'Una candidatura en forma de revista. The Beauty Lab y Made of Many Me’s son conceptos independientes: L’Oréal no los encargó ni tiene relación con ellos.',
+  acts:[{play:'ideas/index.html',label:'Hojear la revista',title:'The Art of Having Ideas'}],note:'está en inglés, como la candidatura'},
+ {id:'agencia',rol:'Idea original y guiones',n:'La Agencia',t:'La Agencia',k:'Sitcom en falso documental',ac:'#03e29d',ann:'una detective para casos que nadie pide',hero:'agencia-guion-1',tags:['Idea','Formato','Guion'],
+  img:['agencia-guion-1','agencia-guion-2'],
+  story:['—Tenemos un caso.<br>—No tenemos ningún caso.<br>Eso es casi todo lo que necesitas saber de Lola Bermúdez Cañas y de Dani, su ayudante.',
+   'Lola es una especie de detective que resuelve problemas que nadie le ha pedido resolver. En el primer guion está leyendo el periódico en una cafetería cuando oye a una chica contar que su novio ayer seguía a 524 personas y hoy sigue a 525. Para Lola, eso es un caso.',
+   'La Agencia es una sitcom grabada como falso documental. Me interesaba más el personaje que la trama: su seriedad desproporcionada, los silencios, las miradas a cámara y un ayudante que hace de contrapeso. Las referencias estaban claras: Noemí Argüelles, Paquita Salas y The Office. El formato se completaba con un directo en el que el público plantea sus propios casos.'],
+  hice:'Ideé la sitcom y escribí todos los guiones: tres episodios cortos en el mismo universo y el directo.',
+  res:'Los vídeos se quedan en el cajón, que dan un poco de vergüenza. Los guiones, en cambio, me siguen haciendo gracia: a la izquierda tienes cómo empieza el primero.'},
+ {id:'baraja',rol:'Ilustración y diseño',n:'La baraja',t:'La baraja',k:'Ilustración · un regalo de cumpleaños',ac:'#dff700',ann:'un cumpleaños en 37 cartas',hero:'carta-chisteras-q',tags:['Ilustración','Diseño'],
+  img:['carta-chisteras-q'],
+  story:['Una amiga y yo hicimos un espectáculo de mentalismo para más de cien personas en la universidad. Cuando llegó su cumpleaños, volví a las cartas y esta vez la historia era la suya.',
+   'Cada palo sale de algo de su vida: chisteras, girasoles, Córdoba. El comodín es un gato bufón haciendo equilibrio sobre una bola amarilla, y el reverso también lo diseñé yo.'],
+  hice:'La ilustré y la diseñé entera: los palos del as al rey, las figuras con retratos, el comodín y el reverso. Cada palo pasó por su ronda de correcciones.',
+  res:'Fue su regalo de cumpleaños. Saca alguna carta del mazo para verla.'},
+ {id:'clock',rol:'Preparo el trivial de cada semana',n:'Clock Tower',t:'Clock Tower',k:'Un trivial semanal en un bar de Torremolinos',ac:'#e8442e',ann:'cada semana, preguntas nuevas',hero:'sheet-clock',tags:['Preguntas','Cartel','Diapositivas','Premios'],
+  img:['clock-trivial'],
+  story:['¿Sabes o te lo inventas? Es la pregunta del cartel y, en el fondo, la de toda la noche. Cada semana hay trivial en Clock Tower, un bar de Torremolinos, y lo preparo yo.',
+   'Escribo las preguntas, monto las diapositivas que se proyectan durante la partida, hago el cartel para anunciarlo y busco los premios. Lo difícil no es encontrar preguntas, es que haya alguna que todo el mundo crea saberse y casi nadie acierte.'],
+  hice:'Las preguntas, las diapositivas, el cartel, los premios y el contenido para redes del bar.',
+  res:'Sigue en marcha: hay trivial cada semana.'},
+ {id:'interfaz',rol:'Lideré el proyecto · todo menos el logo',n:'Interfaz',t:'Interfaz Studio',k:'Estudio creativo · concepto, identidad y estrategia',ac:'#b79cff',ann:'un estudio para entender los memes',hero:'sheet-interfaz',tags:['Dirección creativa','Estrategia','Marketing','Pitch','Diseño'],team:'Proyecto universitario en equipo',
+  img:['interfaz'],
+  story:['¿Has visto alguna vez a una marca usar un meme cuando ya nadie lo usa? De ahí partió Interfaz, un estudio creativo audiovisual que planteamos para un proyecto de la universidad. La idea era entender por qué algo hace gracia, se comparte o acaba diciendo mucho de una comunidad, y usar ese análisis para crear campañas y piezas audiovisuales.',
+   'Con esa idea definimos a quién nos dirigíamos, qué servicios ofreceríamos, cómo se vería el estudio y cómo nos daríamos a conocer. Para contarlo en dos frases diseñé una valla: «Hacer contenido es fácil. Hacer que importe no». Color solo en «es fácil» y en «no», y una huella dactilar como logo, porque dejar huella es justo lo difícil.'],
+  hice:'Lideré el proyecto y lo hice todo salvo el logo: el planteamiento del estudio, el público, los servicios, la estrategia y el plan de marketing, el pitch y la valla.',
+  res:'Un estudio creativo planteado de principio a fin, con la valla como resumen.'},
+ {id:'uma',rol:'Prácticas en el Departamento de Comunicación',n:'UMA Empresas',t:'Prácticas en Comunicación · UMA Empresas',k:'Campañas, eventos, web y redes sociales',ac:'#3f22ec',ann:'¿qué esconde la corteza del pan?',hero:'sheet-uma',tags:['Campañas','Eventos','Web','Redes sociales','Edición y grabación'],
+  img:['uma-rover','uma-pan','uma-lab'],
+  story:['Estoy haciendo mis prácticas en el Departamento de Comunicación de UMA Empresas. Ahora mismo estoy organizando una nueva campaña de comunicación. También participo en la organización de eventos, ayudo a actualizar la web y gestiono redes sociales. Una parte del trabajo es mirar las estadísticas después de publicar para ver qué funciona y qué puedo ajustar en las siguientes publicaciones.',
+   'Los reels de “Del laboratorio al impacto” son una muestra de mi trabajo audiovisual durante las prácticas. Edito vídeos y también grabo parte del material. Lo que más me gusta de estas piezas es encontrar por dónde empezar cuando el tema es muy técnico. Si voy a hablar de metabolómica, ¿qué puedo enseñar primero para que alguien que nunca ha oído esa palabra quiera seguir viendo el vídeo?'],
+  hice:'Organizo una nueva campaña de comunicación (todavía en curso), ayudo con los eventos y con la web, llevo redes sociales y reviso sus estadísticas, y edito y grabo vídeos.',
+  res:'Sigo de prácticas. La campaña nueva está en marcha, así que todavía no hay nada que enseñar de ella.',
+  reels:[['uma-marte','Esto no es Marte','Marte'],['uma-proteomica','¿Proteínas de hace miles de años?','Proteómica'],['uma-metabolomica','¿Qué esconde la corteza del pan?','Metabolómica']],
+  acts:[{scroll:'reels',label:'Ver una selección de reels'}]},
+ {id:'iam',rol:'Rodaje y montaje',n:'I AM',t:'I AM',k:'Mi primer vídeo · intercambio en Agnes Scott College',ac:'#f4b5de',ann:'mi primer vídeo, hecho yo sola',hero:'sheet-iam',tags:['Rodaje','Edición'],
+  acts:[{video:'vid/iam-pieza.mp4',label:'Ver la pieza'}],
+  img:['iam-sea','iam-stage'],
+  story:['Estuve estudiando de intercambio en Agnes Scott College, en Atlanta, con el programa ISEP. Allí, además de las clases, hice este vídeo: la primera vez que hice uno yo sola de principio a fin, desde pensar los planos hasta grabarlos y montarlos.',
+   'No es lo mejor que he hecho y lo enseño a propósito. Es el punto de partida: si lo pones al lado de los reels de la UMA, se ve todo lo que aprendí después.'],
+  hice:'Rodaje y edición, entero.',res:'Lo hice para una asignatura durante el intercambio.'},
+ {id:'marcos',rol:'Concepto, guion y presentación',n:'Marcos',t:'¿Qué te pasa, Marcos?',k:'Podcast sobre relaciones',ac:'#efca62',ann:'empezó con un gato tumbado',hero:'sheet-marcos',tags:['Concepto','Guion','Presentación'],
+  img:['podcast'],
+  story:['Todo empezó con un gato tumbado. Marcos lo miró, le dio una mezcla de ternura y pena, le entraron ganas de llorar y su madre le dijo que qué cosa más tonta para emocionarse. De ahí salió la pregunta del primer programa: ¿por qué nos emocionamos?',
+   'Esa es la mecánica de ¿Qué te pasa, Marcos?: a Marcos le pasa algo pequeño, lo convertimos en pregunta y la contestamos entre todos, con ayuda de una psicóloga a la que llamamos «la señora intelectual» y de los mensajes de quien nos escucha.'],
+  hice:'El concepto, el guion, la identidad y el tono. Además, era quien presentaba.',res:'Tiene guion completo. No está publicado.'},
+ {id:'manual',rol:'Investigación, archivo, dirección creativa y montaje',n:'Devuélveme a mi chica',t:'Devuélveme a mi chica, no quiero a la mujer perfecta',k:'Pieza audiovisual experimental · Found footage',ac:'#f51876',ann:'instrucciones que se contradicen',hero:'sheet-manual',tags:['Investigación','Archivo','Dirección creativa','Montaje'],team:'Proyecto colectivo con Claudia Conejo, Sofía Fernández, Julia Flores y Sofía García',
+  img:['manual'],
+  acts:[{video:'vid/devuelveme.mp4',label:'Ver la pieza'}],
+  story:['Sé guapa, pero que parezca natural. Sé fuerte, pero sin pasarte. ¿Qué pasa si ponemos todas esas instrucciones una detrás de otra?',
+   'Con esa idea hicimos un falso Manual para ser la mujer perfecta. Juntamos anuncios de la época franquista, tutoriales de YouTube y TikTok y escenas de películas para ver qué se les ha pedido a las mujeres en distintos momentos. Cambia la pantalla desde la que te lo dicen, pero muchas exigencias siguen ahí.',
+   'El manual empieza con ironía y, a medida que se acumulan las instrucciones, empieza a agobiar. Queríamos que se sintiera lo agotador que es intentar cumplir unas reglas que se contradicen todo el rato. Al final bajamos el ritmo para dejar espacio a una idea mucho más sencilla: poder dejar de intentarlo.'],
+  rows:[['Los dos nombres','«Devuélveme a mi chica, no quiero a la mujer perfecta» es la pieza entera. El «Manual para ser la mujer perfecta» es el falso tutorial que va dentro: la voz que da las instrucciones y a la que la pieza acaba contestando.'],
+   ['Las decisiones','Pusimos juntas imágenes de épocas muy distintas para que se viera que la exigencia es la misma aunque cambie la pantalla. El humor va al principio, cuando las instrucciones todavía hacen gracia; luego el montaje se acelera hasta agobiar, y al final frena.']],
+  hice:'Investigué cómo se representa a las mujeres en distintos medios, busqué y seleccioné materiales de archivo y participé en la dirección creativa, la construcción del relato y el montaje.',
+  res:'Pieza de found footage para la asignatura Comunicación Audiovisual y Cambio Social.'}
+];
+/* ---------- inglés: lo que cambia de cada proyecto ---------- */
+const PEN={
+ cancelled:{rol:'I came up with the video game and coded it',k:'Web video game',ann:'to make it, I learned to code',tags:['Idea','Coding','Narrative'],
+  story:['The first thing the game asks is who you are going to save: Jessica, a former Love Ibiza contestant, or Kelly, who has just married a famous singer. From then on, every message you answer on the phone raises or lowers your reputation, your popularity and the brands that want to work with you.',
+   'I wanted to talk about cancel culture without preaching, and the best way I found was to put you in charge. Some dilemmas look small and aren’t: taking the ANIMA BEAUTY campaign, which pays a fortune but is accused of animal testing, or sticking with a small skincare brand. In Kelly’s story, the game makes you open an anonymous account: gaining followers is easy; keeping the secret, not so much.',
+   'There was a version where the chats were answered by an AI model I built myself: it understood what you wrote and replied to it, instead of picking from pre-written answers. In the end we left it out, because the game lost its point. It was hard to let it go, but learning also means knowing when to drop an idea.'],
+  hice:'The idea was mine and I built the whole game. I didn’t know how to code, so I learned along the way: the phone with the chats, the gossip, the diary, autosave and the sounds. I also built the AI model that answered the messages, although it didn’t make it into the final version.',
+  res:'It runs in the browser, right here, and has two stories so far: Jessica’s and Kelly’s. The game itself is in Spanish.',actl:['Play CANCELLED'],note:'love is complicated. the internet is worse.'},
+ costarica:{t:'This is happening in Costa Rica',rol:'Direction, strategy and WebAR prototype',k:'Tourism campaign and WebAR prototype',ann:'a campaign that only asks you to stop',tags:['Direction','Research','Strategy','Design','WebAR'],team:'With Julia Flores, Sofía García and Lucía Gil',
+  story:['“Wanted: people who do nothing.” That’s how this tourism campaign starts, and all it asks of you is a few seconds: the time it takes to stop in front of a window.',
+   'The idea came from something that happens to all of us: we look at thousands of places through a screen, but when you feel there’s something on the other side you’d like to be part of, looking isn’t enough anymore. So we designed windows: street displays for campuses and stations that show moving images from afar and, when you get closer, tell you a story.',
+   'To keep it from being just another postcard, we got in touch with people who live there. The campaign is told by people living in Costa Rica, and they choose which moments to show: culture, food, nature. The lettering comes from Gerardo Picado’s hand-painted signs, Mr. Masking, so the headline would hit like a street poster. And then there’s the sun in a hat, who sneaked into every piece.'],
+  hice:'I led the team’s proposal, ran the research and the strategy and helped with the design. So the jury wouldn’t have to imagine the display, I learned WebAR and built the prototype: you allow the camera and the window appears in front of you.',
+  res:'A proposal for Costa Rica Lab with a video, posters, a brochure, the display in augmented reality and a pilot plan at the University of Málaga. It hasn’t been installed anywhere yet.',actl:['Try the WebAR demo ↗','Watch the campaign video'],note:'(yes, this portfolio’s title comes from here)'},
+ laura:{rol:'Package with my classmate · interactive magazine on my own',k:'Short film package turned into a magazine',ann:'50 pages you can now flip through',tags:['Production','Editorial design','Coding'],team:'Audiovisual Production (UMA)',
+  story:['An anonymous note on the fridge tells Natalia not to open the door if she’s alone. Then the doorbell rings. On the other side is Laura, her flatmate, soaking wet, asking to be let in. The voice is identical; the memories aren’t.',
+   'That’s the psychological horror short we developed in Audiovisual Production. The package (crew, synopsis, locations, shooting schedule, budget, funding and distribution) ran to almost fifty pages, and a PDF like that gets closed by page three. So I turned it into a magazine you leaf through in the browser: you drag the corner, the page bends and turns. It has a contents page, sound and full screen.'],
+  hice:'My classmate and I made the package. Then I turned it into an interactive magazine on my own and coded the way the pages turn.',
+  res:'It’s the part of my portfolio people comment on most. Some people have even messaged me because of it. The magazine is in Spanish.',actl:['Flip through the magazine'],note:'try it with the arrow keys'},
+ ideas:{rol:'Idea, concepts, copy and interactive magazine',k:'Magazine-portfolio for an application to L’Oréal',ann:'my application, as a magazine',tags:['Concept','Marketing','Editorial design','Coding'],
+  story:['To apply to L’Oréal I could have sent a tidy list of software and adjectives. I made a magazine instead: The Art of Having Ideas, issue 001, with a contents page, pages that turn and an editor’s letter at the start.',
+   'Inside I mix real work with my own concepts, and every page says which is which. Real: Clock Tower, communications at UMA and CANCELLED. Invented: The Beauty Lab, a pop-up store where you choose how you want to feel before you choose a shade, and Made of Many Me’s, a campaign that comes from something very personal: the eyeliner that makes me look more awake and the blush, which is my way of wearing colour.',
+   'The last page doesn’t close: it lets you choose between three creative routes for the same idea, because an idea gets better when someone else joins in.'],
+  hice:'All of it: the idea of applying with a magazine, both campaign concepts, the copy and the interactive magazine.',
+  res:'An application in magazine form. The Beauty Lab and Made of Many Me’s are independent concepts: L’Oréal did not commission them and has no connection to them.',actl:['Flip through the magazine'],note:'written in English, like the application'},
+ agencia:{rol:'Original idea and scripts',k:'Mockumentary sitcom',ann:'a detective for cases nobody asked for',tags:['Idea','Format','Script'],
+  story:['—We have a case.<br>—We do not have a case.<br>That’s almost all you need to know about Lola Bermúdez Cañas and Dani, her assistant.',
+   'Lola is a sort of detective who solves problems nobody asked her to solve. In the first script she’s reading the paper in a café when she overhears a girl say that yesterday her boyfriend followed 524 people and today he follows 525. For Lola, that’s a case.',
+   'La Agencia is a sitcom shot as a mockumentary. I cared more about the character than the plot: her outsized seriousness, the silences, the looks to camera and an assistant who keeps her in check. The references were clear: Noemí Argüelles, Paquita Salas and The Office. The format was rounded off with a live show where the audience brings their own cases.'],
+  hice:'I came up with the sitcom and wrote all the scripts: three short episodes in the same universe and the live show.',
+  res:'The videos stay in the drawer: they’re a little embarrassing. The scripts, on the other hand, still make me laugh. On the left you can see how the first one starts (in Spanish).'},
+ baraja:{n:'The deck',t:'The deck',rol:'Illustration and design',k:'Illustration · a birthday present',ann:'a birthday in 37 cards',tags:['Illustration','Design'],
+  story:['A friend and I put on a mentalism show for more than a hundred people at university. When her birthday came, I went back to the cards, and this time the story was hers.',
+   'Each suit comes from something in her life: top hats, sunflowers, Córdoba. The joker is a jester cat balancing on a yellow ball, and I designed the back of the cards too.'],
+  hice:'I illustrated and designed all of it: every suit from ace to king, the face cards with portraits, the joker and the back. Each suit went through its own round of corrections.',
+  res:'It was her birthday present. Draw a card from the deck to see it.'},
+ clock:{rol:'I prepare the weekly trivia night',k:'A weekly trivia night at a bar in Torremolinos',ann:'new questions every week',tags:['Questions','Poster','Slides','Prizes'],
+  story:['Do you actually know it, or are you making it up? That’s the question on the poster and, deep down, the question of the whole night. Every week there’s trivia at Clock Tower, a bar in Torremolinos, and I’m the one who prepares it.',
+   'I write the questions, put together the slides projected during the game, make the poster that announces it and find the prizes. The hard part isn’t finding questions, it’s finding the one everybody thinks they know and almost nobody gets right.'],
+  hice:'The questions, the slides, the poster, the prizes and the bar’s social media content.',res:'Still going: there’s trivia every week.'},
+ interfaz:{rol:'I led the project · everything but the logo',k:'Creative studio · concept, identity and strategy',ann:'a studio for understanding memes',tags:['Creative direction','Strategy','Marketing','Pitch','Design'],team:'University team project',
+  story:['Have you ever seen a brand use a meme when nobody uses it anymore? That’s where Interfaz started: an audiovisual creative studio we pitched for a university project. The idea was to understand why something is funny, gets shared or ends up saying a lot about a community, and to use that to create campaigns and audiovisual pieces.',
+   'With that idea we defined who we were talking to, which services we’d offer, what the studio would look like and how we’d get ourselves known. To say it in two lines I designed a billboard: «Hacer contenido es fácil. Hacer que importe no» (making content is easy; making it matter isn’t). Colour only on «es fácil» and «no», and a fingerprint as the logo, because leaving a mark is exactly the hard part.'],
+  hice:'I led the project and did everything except the logo: the studio’s concept, audience, services, strategy and marketing plan, the pitch and the billboard.',res:'A creative studio planned from start to finish, with the billboard as the summary.'},
+ uma:{t:'Communications internship · UMA Empresas',rol:'Internship in the Communications Department',k:'Campaigns, events, website and social media',ann:'what’s hiding in bread crust?',tags:['Campaigns','Events','Website','Social media','Filming and editing'],
+  story:['I’m doing my internship in the Communications Department at UMA Empresas. Right now I’m organising a new communications campaign. I also help organise events, help keep the website up to date and manage social media. Part of the job is looking at the stats after posting to see what works and what I can adjust in the next posts.',
+   'The reels in “Del laboratorio al impacto” (From the lab to impact) are a sample of my video work during the internship. I edit videos and film some of the footage too. What I enjoy most about these pieces is finding where to start when the subject is very technical. If I’m going to talk about metabolomics, what can I show first so that someone who has never heard the word wants to keep watching?'],
+  hice:'I’m organising a new communications campaign (still in progress), I help with events and the website, I run social media and review its stats, and I edit and film videos.',
+  res:'I’m still on the internship. The new campaign is under way, so there’s nothing to show from it yet.',actl:['See a selection of reels'],reelt:[['This is not Mars','Mars'],['Proteins thousands of years old?','Proteomics'],['What’s hiding in bread crust?','Metabolomics']]},
+ iam:{rol:'Filming and editing',k:'My first video · exchange at Agnes Scott College',ann:'my first video, made on my own',tags:['Filming','Editing'],
+  story:['I studied on exchange at Agnes Scott College, in Atlanta, through the ISEP programme. Besides my classes, I made this video there: the first time I made one on my own from start to finish, from planning the shots to filming and editing them.',
+   'It isn’t the best thing I’ve made, and I show it on purpose. It’s the starting point: put it next to the UMA reels and you can see everything I learned afterwards.'],
+  hice:'Filming and editing, all of it.',res:'I made it for a course during the exchange.',actl:['Watch the piece']},
+ marcos:{rol:'Concept, script and hosting',k:'A podcast about relationships',ann:'it started with a cat lying down',tags:['Concept','Script','Hosting'],
+  story:['It all started with a cat lying down. Marcos looked at it, felt a mix of tenderness and sadness, wanted to cry, and his mum told him what a silly thing to get emotional about. That became the question of the first episode: why do we get emotional?',
+   'That’s how ¿Qué te pasa, Marcos? (What’s up, Marcos?) works: something small happens to Marcos, we turn it into a question and answer it together, with help from a psychologist we call “the intellectual lady” and from listeners’ messages.'],
+  hice:'The concept, the script, the identity and the tone. I was also the host.',res:'It has a full script. It hasn’t been published.'},
+ manual:{rol:'Research, archive, creative direction and editing',k:'Experimental audiovisual piece · Found footage',ann:'instructions that contradict each other',tags:['Research','Archive','Creative direction','Editing'],team:'Group project with Claudia Conejo, Sofía Fernández, Julia Flores and Sofía García',
+  story:['Be pretty, but make it look natural. Be strong, but don’t overdo it. What happens if we put all those instructions one after another?',
+   'With that idea we made a fake Manual para ser la mujer perfecta (Manual for being the perfect woman). We brought together ads from the Franco era, YouTube and TikTok tutorials and film scenes to see what women have been asked to do at different times. The screen telling you changes, but many of the demands are still there.',
+   'The manual starts out ironic and, as the instructions pile up, it starts to suffocate. We wanted you to feel how exhausting it is to try to follow rules that keep contradicting each other. At the end we slow down to make room for a much simpler idea: being allowed to stop trying.'],
+  rows:[['The two titles','“Devuélveme a mi chica, no quiero a la mujer perfecta” (Give me back my girl, I don’t want the perfect woman) is the whole piece. The “Manual para ser la mujer perfecta” is the fake tutorial inside it: the voice giving the instructions, which the piece ends up answering.'],
+   ['The decisions','We put images from very different eras side by side so you could see the demand stays the same even when the screen changes. The humour comes first, while the instructions are still funny; then the editing speeds up until it overwhelms, and at the end it slows down.']],
+  hice:'I researched how women are represented in different media, searched for and selected archive material, and took part in the creative direction, the building of the narrative and the editing.',
+  res:'Found footage piece for the course Audiovisual Communication and Social Change.',actl:['Watch the piece']}
+};
+if(L==='en')P.forEach(p=>{const e=PEN[p.id];if(!e)return;const{actl,reelt,...rest}=e;Object.assign(p,rest);
+ if(actl&&p.acts)actl.forEach((l,i)=>{if(p.acts[i])p.acts[i].label=l;});
+ if(reelt&&p.reels)reelt.forEach((r,i)=>{if(p.reels[i]){p.reels[i][1]=r[0];p.reels[i][2]=r[1];}});});
+
+const N=P.length;
+
+/* movimiento */
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+let calm=rm.matches;
+const calmBtn=$('#calm');
+const setCalm=v=>{calm=v;root.classList.toggle('calm',v);calmBtn.setAttribute('aria-pressed',String(v));layout();kick(400);};
+calmBtn.addEventListener('click',()=>setCalm(!calm));
+
+/* reloj */
+const clock=$('#clock');
+const tick=()=>{try{clock.textContent='Málaga '+new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'}).format(new Date());}catch(e){}};
+tick();setInterval(tick,30000);
+
+/* cursor */
+const cur=$('#cur'),curT=cur.querySelector('span');
+let cx=-200,cy=-200,ccx=-200,ccy=-200;
+if(fine)addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;const el=e.target.closest('[data-cur]');cur.classList.toggle('on',!!el);if(el)curT.textContent=el.dataset.cur;},{passive:true});
+
+/* ---------- portada: la cinta ---------- */
+const PERS=1500;
+const sec=$('#inicio'),pin=$('#pin'),rw=$('#rw'),names=$('#names'),t1=$('#h1'),sub=$('#sub'),ribbon=$('#ribbon');
+/* el título se escribe solo y luego, a boli, «mi cabeza» pasa a ser «tu pantalla» */
+{const scrawl=$('#scrawl');scrawl.textContent=tr('↳ y ahora, también en tu pantalla','↳ and now, on your screen too');
+ const ty1=$('#ty1'),ty2=$('#ty2'),mc=$('#mc');
+ const strike=()=>{t1.classList.add('struck');};/* ya no tacha: deja una nota al lado */
+ if(!rm.matches){t1.classList.add('typing');
+  const a=tr('Esto está pasando','This is happening'),b1=tr('en ','in '),b2=tr('mi cabeza','my head');const car=document.createElement('span');car.className='car';
+  const mcNodes=[...mc.childNodes].filter(n=>n.nodeType!==3);ty1.textContent='';ty2.textContent='';
+  const pre=document.createTextNode(''),inner=document.createTextNode('');ty2.appendChild(pre);
+  let k=0;const all=a.length+b1.length+b2.length;
+  const step=()=>{if(k<a.length){ty1.textContent=a.slice(0,k+1);ty1.appendChild(car);}
+   else if(k<a.length+b1.length){ty1.textContent=a;pre.textContent=b1.slice(0,k-a.length+1);ty2.appendChild(car);}
+   else{if(!mc.isConnected||mc.parentNode!==ty2){mc.textContent='';mc.appendChild(inner);mcNodes.forEach(n=>mc.appendChild(n));ty2.appendChild(mc);}
+    inner.textContent=b2.slice(0,k-a.length-b1.length+1);mc.insertBefore(car,mcNodes[0]);}
+   k++;if(k<all)setTimeout(step,k===a.length?260:38+Math.random()*50);else setTimeout(()=>{car.remove();t1.classList.remove('typing');t1.classList.add('done');setTimeout(strike,450);},500);};
+  setTimeout(step,350);}
+ else{t1.classList.add('done');strike();}
+ if(L==='en'){t1.setAttribute('aria-label','This is happening in my head');if(rm.matches){ty1.textContent='This is happening';ty2.firstChild&&ty2.firstChild.nodeType===3&&(ty2.firstChild.textContent='in ');mc.firstChild.textContent='my head';}}}
+/* linterna */
+
+names.innerHTML=P.map(p=>`<li>${esc(p.n)}</li>`).join('');
+rw.innerHTML=P.map((p,i)=>`<figure class="fig" data-i="${i}"><button aria-label="${esc(p.t)}: ${tr('abrir el proyecto','open the project')}"><img src="${src(p.hero)}" alt="${esc(p.t)}" draggable="false"></button><span class="ann" aria-hidden="true">${esc(p.ann)}<svg viewBox="0 0 40 48"><path d="M38 4C20 4 8 16 6 44M6 44l-5-9M6 44l8-7"/></svg></span><figcaption>${esc(p.t)} · ${esc(p.k)}</figcaption></figure>`).join('');
+const figs=$$('.fig'),lis=$$('.names li');
+let W=innerWidth,H=innerHeight,step=0,base=[];
+function layout(){W=innerWidth;H=innerHeight;const mob=W<760;
+ step=Math.round(H*(mob?.55:.62));sec.style.setProperty('--n',N);sec.style.setProperty('--step',step+'px');
+ const figH=Math.round(clamp(H*(mob?.34:.42),200,470));
+ figs.forEach((f,i)=>{const ar=AR[P[i].hero]||1;let h=figH;if(ar>1.3)h=Math.round(figH*.74);f.style.setProperty('--h',h+'px');f._w=h*ar;f._h=h;});
+ const lh=parseFloat(getComputedStyle(lis[0]).fontSize)*.92;names.style.setProperty('--lh',lh+'px');names._lh=lh;
+ base=[0];for(let i=1;i<N;i++)base[i]=base[i-1]+(figs[i-1]._w+figs[i]._w)/2+(mob?W*.06:W*.035);
+ if(G3)G3.resize();
+}
+const pos=p=>{if(p<=1)return base[0]-(1-p)*(W*(W<760?.78:.52)+figs[0]._w*.5);
+ const a=Math.floor(p-1),b=Math.min(a+1,N-1),t=p-1-a;return base[a]+(base[b]-base[a])*t;};
+
+/* motor de papel (WebGL): cada imagen es una hoja que se curva y se arruga al moverse */
+/* abierto como archivo (file://) el navegador no deja usar las imágenes como texturas: se queda con las imágenes normales */
+let glDead=false;
+const G3=(()=>{if(!window.THREE||location.protocol==='file:')return null;let R;
+ try{R=new THREE.WebGLRenderer({alpha:true,antialias:true});}catch(e){return null;}
+ if(!R.getContext())return null;
+ R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setClearColor(0x000000,0);
+ const cv=R.domElement;cv.className='glc';cv.setAttribute('aria-hidden','true');
+ /* el lienzo va fuera del contenedor con perspectiva: Safari no repinta bien un WebGL dentro de un padre 3D */
+ pin.insertBefore(cv,ribbon.nextSibling);
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,10,8000),group=new THREE.Group();group.rotation.order='XYZ';scene.add(group);
+ /* hoja de tela/papel: en reposo es plana; al moverse se arruga como una bandera con viento y luego ondea hasta quedarse quieta.
+    la energía (uE) la da la velocidad del scroll o del arrastre; las arrugas salen de ruido 3D y la luz se calcula con la normal real de la superficie */
+ const VS=`uniform float uE,uT,uDir,uW,uH,uSeed,uBend;varying vec2 vUv;varying float vSh;varying float vSp;
+ vec3 m289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}vec4 m289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+ vec4 perm(vec4 x){return m289(((x*34.0)+1.0)*x);}vec4 tis(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+ float sn(vec3 v){const vec2 C=vec2(1.0/6.0,1.0/3.0);const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.0-g;
+  vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=m289(i);
+  vec4 p=perm(perm(perm(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.0*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.0-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.0+1.0;vec4 s1=floor(b1)*2.0+1.0;vec4 sh=-step(h,vec4(0.0));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);m=m*m;
+  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}
+ vec3 P(vec2 q){float e=uE,cr=smoothstep(.25,1.1,e),t=uT;
+  float fl=sin(q.x*7.0-t*6.0*uDir+q.y*2.4+uSeed)*.55+sin(q.y*5.0+t*3.7+q.x*3.0+uSeed*2.0)*.3+sin(q.x*13.0-t*9.0*uDir)*.15;
+  float n1=sn(vec3(q*1.25+uSeed,t*.7)),n2=sn(vec3(q*2.6-uSeed,t*1.0+4.0)),n3=sn(vec3(q*4.2+uSeed*3.0,t*1.3));
+  float z=(fl*.12*min(e,1.0)+(n1*.30+n2*.11+n3*.035)*cr)*uH;
+  float nx=q.x*2.0;z+=uBend*(1.0-nx*nx);
+  float dx=(n2*.07+n3*.02)*cr+sin(q.y*6.0+t*4.0)*.02*min(e,1.0);
+  float dy=(n1*.07)*cr+fl*.015*min(e,1.0);
+  vec2 sq=q*(1.0-.12*cr*(.5+.5*n1));
+  return vec3((sq.x+dx)*uW,(sq.y+dy)*uH,z);}
+ void main(){vUv=uv;vec2 q=position.xy;vec3 p=P(q);
+  vec3 px=P(q+vec2(.012,0.0))-p,py=P(q+vec2(0.0,.012))-p;vec3 N=normalize(cross(px,py));
+  vec3 L=normalize(vec3(-.35,.55,1.0));float df=abs(dot(N,L));
+  vec3 R=reflect(-L,N);float sp=pow(max(abs(R.z),0.0),28.0);
+  float act=clamp(uE*2.5,0.0,1.0);
+  vSh=mix(1.0,.42+.66*df,act);vSp=sp*.2*act;
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(p.x/uW,p.y/uH,p.z,1.0);}`;
+ const FS=`uniform sampler2D uTex;uniform float uAlpha;varying vec2 vUv;varying float vSh;varying float vSp;
+ void main(){vec4 c=texture2D(uTex,vUv);gl_FragColor=vec4(min(c.rgb*vSh+vSp,1.0),c.a*uAlpha);}`;
+ const loader=new THREE.TextureLoader();
+ const ms=P.map(p=>{const tex=loader.load(src(p.hero),()=>kick(300),undefined,()=>{root.classList.remove('gl');glDead=true;});tex.minFilter=THREE.LinearMipmapLinearFilter;tex.anisotropy=4;
+  const mat=new THREE.ShaderMaterial({uniforms:{uTex:{value:tex},uBend:{value:0},uE:{value:0},uT:{value:0},uDir:{value:1},uSeed:{value:0},uW:{value:1},uH:{value:1},uAlpha:{value:1}},vertexShader:VS,fragmentShader:FS,transparent:true,side:THREE.DoubleSide});
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1,72,72),mat);m.rotation.order='YZX';group.add(m);return m;});
+ root.classList.add('gl');
+ return{ms,group,resize(){R.setSize(W,H,false);cv.style.width=W+'px';cv.style.height=H+'px';cam.aspect=W/H;cam.fov=2*Math.atan(H/2/PERS)*180/Math.PI;cam.position.set(0,0,PERS);cam.updateProjectionMatrix();},render(){R.render(scene,cam);}};})();
+if(!G3)root.classList.remove('gl');
+
+let pT=0,pD=0,pPrev=0,vel=0,mx=0,my=0,tmx=0,tmy=0,tm=0,hov=0,hovT=0;
+pin.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tmx=e.clientX/W-.5;tmy=e.clientY/H-.5;},{passive:true});
+pin.addEventListener('pointerleave',()=>{tmx=0;tmy=0;});
+figs.forEach((f,i)=>{f.addEventListener('pointerenter',()=>{if(lastAct===i)hovT=1;});f.addEventListener('pointerleave',()=>{hovT=0;});});
+const note=$('#note'),idx=$('#idx'),cap=$('#cap'),hint=$('#hint'),progi=$('#progi');
+let lastAct=-2;
+function heroFrame(dt){
+ const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>H)return false;
+ pT=clamp(-r.top/step,0,N);pD+=(pT-pD)*.09;if(Math.abs(pT-pD)<.0005)pD=pT;
+ const v=(pD-pPrev)*60;pPrev=pD;vel+=(v-vel)*.2;tm+=dt;hov+=(hovT-hov)*.08;
+ mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+ const c=pos(pD),mob=W<760,rx=-my*4,ry=mx*6;
+ rw.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+ if(G3){G3.group.rotation.x=rx*Math.PI/180;G3.group.rotation.y=ry*Math.PI/180;}
+ figs.forEach((f,i)=>{const x=base[i]-c;const d=x/(W*.5);const ad=Math.abs(d);
+  const y=-x*(mob?.06:.12)-H*.035+Math.sin(i*1.7)*H*.025;
+  const fry=clamp(-d*44,-66,66),rz=Math.sin(i*2.3+.6)*5-d*3,z=-ad*ad*320,op=clamp(1.9-ad*.85,0,1)*clamp((pD-.04)/.3,0,1);
+  f.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${fry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+  f.style.opacity=op.toFixed(3);f.style.zIndex=100-Math.round(ad*20);
+  if(G3){const m=G3.ms[i],u=m.material.uniforms;m.position.set(x,-y,z);m.rotation.y=fry*Math.PI/180;m.rotation.z=-rz*Math.PI/180;m.scale.set(f._w,f._h,1);
+   u.uW.value=f._w;u.uH.value=f._h;
+   /* energía de cada hoja: sube de golpe con la velocidad y baja despacio, para que ondee antes de quedarse plana */
+   /* la del centro se arruga menos y es la primera en alisarse, para que siempre se pueda leer */
+   const cen=clamp(ad/.6,0,1),tgt=clamp(Math.abs(vel)*.55,0,1.15)*(.4+.75*cen)+(i===lastAct?hov*.05:0);
+   const fe=f._e||0;f._e=fe+(tgt-fe)*(1-Math.exp(-dt*(tgt>fe?11:(2.6+3*(1-cen)))));if(f._e<.003&&tgt<.003)f._e=0;
+   if(Math.abs(vel)>.05)f._dir=Math.sign(vel);
+   u.uE.value=f._e;u.uT.value=tm+i*3.1;u.uDir.value=f._dir||1;u.uSeed.value=i*1.37;
+   u.uBend.value=-f._w*.012*Math.min(ad,1);
+   u.uAlpha.value=op;m.renderOrder=-Math.round(ad*20);}});
+ if(G3&&!glDead)G3.render();
+ /* la nota a mano va fuera del lienzo para que ninguna hoja la tape */
+ if(lastAct>=0&&!calm){const r=figs[lastAct].getBoundingClientRect();const nw=Math.min(r.width*1.02,W-r.left-r.width*.06-12);note.style.maxWidth=nw.toFixed(0)+'px';note.style.transform=`translate(${(r.left+r.width*.06).toFixed(0)}px,${(r.top-14).toFixed(0)}px) translateY(-100%) rotate(-3deg)`;}
+ const intro=clamp(pD/.55,0,1);
+ t1.style.opacity=(1-intro).toFixed(3);t1.style.transform=`translateY(calc(-54% - ${(intro*60).toFixed(1)}px))`;
+ {const so=1-clamp(pD/.3,0,1);sub.style.opacity=so.toFixed(3);sub.style.pointerEvents=so<.3?'none':'';}
+ names.style.opacity=clamp((pD-.35)/.5,0,1).toFixed(3);
+ names.style.transform=`translateY(${(-(clamp(pD,1,N)-1)*names._lh-names._lh/2).toFixed(1)}px)`;
+ lis.forEach((li,i)=>{const d=Math.abs(pD-1-i);const g=Math.round(10+232*clamp(d,0,1));li.style.color=`rgb(${g},${g},${g})`;});
+ const act=pT<.5?-1:Math.round(clamp(pT,1,N))-1;
+ if(act!==lastAct){lastAct=act;hovT=0;note.classList.remove('on');if(act>=0){note.innerHTML=esc(P[act].ann)+'<svg viewBox="0 0 40 48"><path d="M38 4C20 4 8 16 6 44M6 44l-5-9M6 44l8-7"/></svg>';requestAnimationFrame(()=>note.classList.add('on'));}figs.forEach((f,i)=>{f.classList.toggle('act',i===act);f.querySelector('button').dataset.cur=i===act?tr('Abrir','Open'):tr('Ir','Go');});
+  if(act<0){idx.textContent=`(00/${String(N).padStart(2,'0')})`;cap.innerHTML='';hint.textContent=tr('Baja o arrastra','Scroll or drag');pin.style.removeProperty('--ac');}
+  else{const p=P[act];idx.textContent=`(${String(act+1).padStart(2,'0')}/${String(N).padStart(2,'0')})`;cap.innerHTML=`<i></i><b>${esc(p.t)}</b> · ${esc(p.rol)} <u>${tr('Abrir →','Open →')}</u>`;pin.style.setProperty('--ac',p.ac);hint.textContent=fine?tr('Clic para abrir','Click to open'):tr('Toca para abrir','Tap to open');}}
+ progi.style.transform=`scaleX(${(pD/N).toFixed(4)})`;
+ return Math.abs(pT-pD)>.0005||Math.abs(tmx-mx)>.001||Math.abs(vel)>.02||Math.abs(hovT-hov)>.01||hov>.01||figs.some(f=>(f._e||0)>.004);
+}
+const goTo=k=>{const r=sec.getBoundingClientRect();scrollTo({top:scrollY+r.top+k*step,behavior:calm?'auto':'smooth'});};
+const near=i=>Math.abs(pD-1-i)<.6||Math.abs(pT-1-i)<.6;
+figs.forEach((f,i)=>f.querySelector('button').addEventListener('click',e=>{e.stopPropagation();if(dragMoved>12){e.preventDefault();return;}
+ if(calm||near(i))openCase(P[i].id,f.querySelector('img'));else goTo(i+1);}));
+/* red de seguridad: un clic cerca de la imagen central también abre */
+pin.addEventListener('click',e=>{if(calm||dragMoved>12||e.target.closest('button,a'))return;const r=sec.getBoundingClientRect();if(r.top>2||r.bottom<H-2)return;
+ const k=Math.round(clamp(pT,1,N))-1;if(pT<.5)return;const f=figs[k];if(Math.abs(e.clientX-W/2)<f._w*.6+40&&Math.abs(e.clientY-H/2)<f._h*.6+40)openCase(P[k].id,f.querySelector('img'));});
+cap.addEventListener('click',()=>{if(lastAct>=0)openCase(P[lastAct].id,figs[lastAct].querySelector('img'));});
+let snapT;
+const snap=()=>{if(calm||down)return;const r=sec.getBoundingClientRect();if(r.top>0||r.bottom<H)return;const p=-r.top/step;if(p>N-.02)return;const k=Math.round(p);if(Math.abs(p-k)>.015)goTo(k);};
+addEventListener('scroll',()=>{clearTimeout(snapT);snapT=setTimeout(snap,180);kick();},{passive:true});
+let down=false,dsx=0,dsy=0,dragMoved=0;
+pin.addEventListener('pointerdown',e=>{if(calm||e.pointerType!=='mouse'||e.button!==0)return;down=true;dsx=e.clientX;dsy=scrollY;dragMoved=0;pin.style.cursor='grabbing';});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-dsx;dragMoved=Math.max(dragMoved,Math.abs(dx));if(dragMoved>4)scrollTo(0,dsy-dx*(step/(W*.3)));});
+addEventListener('pointerup',()=>{if(!down)return;down=false;pin.style.cursor='';setTimeout(()=>{dragMoved=0;},0);clearTimeout(snapT);snapT=setTimeout(snap,60);});
+addEventListener('keydown',e=>{const r=sec.getBoundingClientRect();if(calm||!$('#cs').hidden||!$('#play').hidden||r.top>0||r.bottom<H)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowDown'){const k=Math.min(N,Math.round(-r.top/step)+1);e.preventDefault();goTo(k);}
+ if(e.key==='ArrowLeft'||e.key==='ArrowUp'){const k=Math.max(0,Math.round(-r.top/step)-1);e.preventDefault();goTo(k);}});
+
+/* ---------- juego y revista dentro del portfolio ---------- */
+const play=$('#play'),playf=$('#playf');let playBack=null;
+function openPlay(url,title){playBack=document.activeElement;$('#playt').textContent=title;$('#playn').href=url;playf.src=url;play.hidden=false;document.body.style.overflow='hidden';$('#playx').focus();}
+function closePlay(){play.hidden=true;playf.src='about:blank';if($('#cs').hidden)document.body.style.overflow='';playBack&&playBack.focus({preventScroll:true});}
+$('#playx').addEventListener('click',closePlay);
+
+/* ---------- caso de estudio ---------- */
+const cs=$('#cs');let csOpen=null,lastFocus=null;
+const strip=(p,imgs)=>imgs.length>1?`<div class="cs-strip">${imgs.map((n,k)=>`<button data-i="${k}" aria-current="${k===0}" aria-label="Imagen ${k+1}"><img src="${src(n)}" alt="" loading="lazy"></button>`).join('')}</div>`:'';
+function heroHTML(p){
+ if(p.id==='costarica')return `<div class="crx"><a class="poster" id="crp" href="${WEBAR}" target="_blank" rel="noopener" data-cur="${tr('al mupi','to the display')}" aria-label="${tr('Abrir el mupi en realidad aumentada','Open the display in augmented reality')}"><img id="csi" src="${src('cr-sebusca')}" alt="${tr('Cartel «Se busca gente que no haga nada» con código QR','“Wanted: people who do nothing” poster with a QR code')}"><span class="qr" aria-hidden="true"></span></a><img class="masc" src="${src('cr-mascota')}" alt="" aria-hidden="true"><span class="say" aria-hidden="true">${tr('¡toca el QR!','tap the QR!')}</span></div>
+  <div class="cr-id"><figure class="full"><img src="${src('cr-logo')}" alt="${tr('Logotipo de la campaña','Campaign logo')}" loading="lazy"><figcaption>${tr('El titular, con letras de rótulo','The headline, in sign-painter lettering')}</figcaption></figure><figure><img src="${src('cr-masking')}" alt="${tr('Referencia: rótulos de Mr. Masking','Reference: signs by Mr. Masking')}" loading="lazy"><figcaption>${tr('La referencia: Gerardo Picado, Mr. Masking','The reference: Gerardo Picado, Mr. Masking')}</figcaption></figure><figure><img src="${src('cr-rotulos')}" alt="${tr('Rótulos en Costa Rica','Signs in Costa Rica')}" loading="lazy"><figcaption>${tr('Rótulos de calle','Street signs')}</figcaption></figure><figure class="full"><img src="${src('cr-pegatinas')}" alt="${tr('El sol con sombrero en distintas expresiones','The sun in a hat with different expressions')}" loading="lazy"><figcaption>${tr('El sol con sombrero, en todas sus versiones','The sun in a hat, in all its versions')}</figcaption></figure><figure><img src="${src('cr-poster-volcan')}" alt="${tr('Cartel del volcán','Volcano poster')}" loading="lazy"><figcaption>${tr('Carteles','Posters')}</figcaption></figure><figure><img src="${src('cr-perder')}" alt="¿Te lo vas a perder?" loading="lazy"><figcaption>${tr('El cierre de cada ventana','How each window ends')}</figcaption></figure></div>`;
+ if(p.id==='baraja')return `<div class="deck" id="deck"><div class="table" id="table"><button class="pile" id="pile" aria-label="${tr('Sacar una carta del mazo','Draw a card from the deck')}" data-cur="${tr('saca una','draw one')}"><i></i><i></i><i></i></button></div><div class="dk-ctrl"><button class="pill" id="draw">${tr('Saca una carta','Draw a card')}</button><button class="pill ghost" id="shuf">${tr('Barajar','Shuffle')}</button><span class="hand" id="dkmsg">${tr('piensa en una carta…','think of a card…')}</span></div></div>`;
+ return `<img id="csi" ${p.id==='agencia'?'class="paper"':''} src="${src(p.img[0])}" alt="${esc(p.t)}">${strip(p,p.img)}`;
+}
+let csY=0;
+function openCase(id,fromImg){const p=P.find(x=>x.id===id);if(!p)return;lastFocus=document.activeElement;if(!csOpen)csY=scrollY;try{history.replaceState(null,'','#p-'+p.id);}catch(e){}cur.classList.remove('on');
+ const i=P.indexOf(p);cs.style.setProperty('--ac',p.ac);
+ const acts=(p.acts||[]).map((a,k)=>a.href?`<a class="pill" href="${a.href}" target="_blank" rel="noopener">${esc(a.label)}</a>`:`<button class="pill${k?' ghost':''}" data-a="${k}">${esc(a.label)} <span aria-hidden="true">${a.video?'▶':'→'}</span></button>`).join('');
+ cs.innerHTML=`<button class="x" id="csx">${tr('Cerrar','Close')}</button><div class="cs-wrap"><div class="cs-hero">${heroHTML(p)}</div>
+  <div class="cs-txt"><p class="k">(${String(i+1).padStart(2,'0')}/${String(N).padStart(2,'0')}) ${esc(p.k)}</p><h2 id="cs-t">${esc(p.t)}</h2>
+  <div class="meta"><span><i></i>${tr('Mi papel','My role')}: ${esc(p.rol)}</span><span>${esc(p.tags.join(', '))}</span>${p.team?`<span>${esc(p.team)}</span>`:''}</div>
+  ${acts?`<div class="acts">${acts}</div><div class="actv" id="actv"></div>`:''}
+  <div class="story">${p.story.map(s=>`<p>${s.includes('<br>')?s.split('<br>').map(esc).join('<br>'):esc(s)}</p>`).join('')}</div>
+  ${p.reels?`<section class="reels" id="reels" aria-label="Del laboratorio al impacto"><h3>Del laboratorio al impacto</h3><p class="rk">${tr('Una selección de los reels que he editado durante las prácticas.','A selection of the reels I’ve edited during the internship (in Spanish).')}</p><div class="rl">${p.reels.map(([v,t,k])=>`<figure><video src="vid/${v}.mp4" poster="${src('poster-'+v)}" controls playsinline preload="none"></video><figcaption><b>${esc(t)}</b><span>${esc(k)}</span></figcaption></figure>`).join('')}</div></section>`:''}
+  <dl>${(p.rows||[]).map(([a,b])=>`<div><dt>(${esc(a)})</dt><dd>${esc(b)}</dd></div>`).join('')}<div><dt>(${tr('Lo que hice yo','What I did')})</dt><dd>${esc(p.hice)}</dd></div><div><dt>(${tr('En qué quedó','Where it ended up')})</dt><dd>${esc(p.res)}</dd></div></dl>
+  ${p.note?`<span class="note">${esc(p.note)}</span>`:''}</div></div>`;
+ cs.hidden=false;document.body.style.overflow='hidden';const big=$('#csi');
+ cs.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const a=p.acts[+b.dataset.a];if(a.scroll){const r=$('#'+a.scroll);r.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});const v=r.querySelector('video');v&&v.focus({preventScroll:true});return;}if(a.video){const w=$('#actv');w.innerHTML=`<video src="${a.video}" controls playsinline autoplay></video>`;const v=w.querySelector('video');v.play().catch(()=>{});v.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});return;}openPlay(a.play,a.title);}));
+ cs.querySelectorAll('.cs-strip button').forEach(b=>b.addEventListener('click',()=>{const hero=cs.querySelector('.cs-hero').firstElementChild;
+  if(b.dataset.v){const v=document.createElement('video');v.src=`vid/${p.vid}.mp4`;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.controls=true;hero.replaceWith(v);v.play().catch(()=>{});}
+  else{const im=document.createElement('img');im.id='csi';im.src=src(p.img[+b.dataset.i]);im.alt=p.t;hero.replaceWith(im);}
+  cs.querySelectorAll('.cs-strip button').forEach(x=>x.setAttribute('aria-current',String(x===b)));}));
+ if(p.id==='baraja')initDeck();
+ $('#csx').addEventListener('click',closeCase);csOpen=p;
+ requestAnimationFrame(()=>{
+  if(fromImg&&big&&!calm){const a=fromImg.getBoundingClientRect();big.style.visibility='hidden';
+   const go=()=>{const b=big.getBoundingClientRect();const ar=big.naturalWidth/big.naturalHeight||1;let bw=b.width,bh=bw/ar;if(bh>b.height){bh=b.height;bw=bh*ar;}
+    const g=new Image();g.src=fromImg.src;g.className='flipghost';document.body.appendChild(g);
+    g.animate([{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'},{left:b.left+'px',top:b.top+'px',width:bw+'px',height:bh+'px'}],{duration:850,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'}).finished.then(()=>{big.style.visibility='';g.remove();});};
+   big.complete?go():big.addEventListener('load',go,{once:true});}
+  cs.classList.add('in');$('#csx').focus({preventScroll:true});});}
+/* ---------- índice ---------- */
+const ix=$('#ix'),ixs=$('#ixs'),ixi=[...ixs.querySelectorAll('img')];let ixk=0,ixOnId='';
+const FAV=L==='en'?{cancelled:'my favourite',costarica:'the other favourite'}:{cancelled:'mi favorito',costarica:'el otro favorito'};
+const dark=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return .299*r+.587*g+.114*b<140;};
+ix.innerHTML=P.map((p,i)=>`<li style="--ac:${p.ac}"${dark(p.ac)?' class="dk"':''}><a href="#p-${p.id}" data-id="${p.id}" data-cur="${tr('Abrir','Open')}"><span class="n">(${String(i+1).padStart(2,'0')})</span><span><span class="t">${esc(p.t)}${FAV[p.id]?`<span class="star">${FAV[p.id]}</span>`:''}</span><span class="r">${esc(p.rol)}</span></span><span class="kk">${esc(p.k)}</span><span class="go" aria-hidden="true">→</span></a></li>`).join('');
+/* al pasar por una fila, la portada cambia en el panel de la derecha (quieto, sin perseguir al ratón) */
+const ixShow=id=>{if(id===ixOnId)return;ixOnId=id;const p=P.find(x=>x.id===id);ixk^=1;const im=ixi[ixk];im.src=src(p.hero);im.alt='';ixi.forEach(x=>x.classList.toggle('on',x===im));
+ ixs.querySelector('b').textContent=p.ann;ixs.querySelector('span').textContent=`(${String(P.indexOf(p)+1).padStart(2,'0')}/${String(N).padStart(2,'0')})`;ixs.style.setProperty('--ac',p.ac);
+ $$('#ix a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));};
+ixShow(P[0].id);
+ix.addEventListener('pointerover',e=>{const a=e.target.closest('a[data-id]');if(a)ixShow(a.dataset.id);});
+ix.addEventListener('focusin',e=>{const a=e.target.closest('a[data-id]');if(a)ixShow(a.dataset.id);});
+ix.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();openCase(a.dataset.id,null);history.replaceState(null,'','#p-'+a.dataset.id);});
+/* enlaces directos a cada ficha: #p-cancelled, #p-costarica... */
+const fromHash=()=>{const m=location.hash.match(/^#p-([\w-]+)/);if(m&&P.some(p=>p.id===m[1])&&(!csOpen||csOpen.id!==m[1]))openCase(m[1],null);};
+addEventListener('hashchange',fromHash);
+
+/* ---------- sobre mí: cartas, pegatinas ---------- */
+const SK=L==='en'?[['Coming up with ideas and concepts',['costarica','interfaz']],['Researching before telling',['manual','costarica']],['Script and structure',['agencia','marcos']],['Video editing',['uma','iam']],['Leading a team project',['costarica','interfaz']],['Presenting and defending an idea',['marcos',null]],['Learning whatever technical part it takes',['cancelled','laura']]]:[['Pensar ideas y conceptos',['costarica','interfaz']],['Investigar antes de contar',['manual','costarica']],['Guion y estructura',['agencia','marcos']],['Edición de vídeo',['uma','iam']],['Dirigir un proyecto en equipo',['costarica','interfaz']],['Presentar y defender una idea',['marcos',null]],['Aprender la parte técnica que haga falta',['cancelled','laura']]];
+const SU=['♠','♥','♦','♣'],SC=['#0a0a0a','#f51876','#ff8326','#3f22ec'],SB=['#dff700','#f4b5de','#efca62','#c9f0e2'];
+$('#hand7').innerHTML=SK.map(([t,ids],j)=>{const v=['A','2','3','4','5','6','7'][j],u=SU[j%4];
+ const pr=ids.map(id=>id?`<i data-open="${id}" role="link" tabindex="0">${esc(P.find(p=>p.id===id).t)}</i>`:'<i>'+tr('el mentalismo (en directo)','the mentalism show (live)')+'</i>').join('');
+ return `<button class="kc" style="--k:${j-3};--c:${SC[j%4]}" aria-label="${esc(t)}"><span class="in"><span class="fa"><b>${v}<small>${u}</small></b><span>${esc(t)}</span><b class="sx">${v}<small>${u}</small></b></span><span class="ba" style="--c:${SB[j%4]}"><em>${tr('¿la prueba?','the proof?')}</em>${pr}</span></span></button>`;}).join('');
+$('#hand7').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o&&o.closest('.kc.up')){e.stopPropagation();openCase(o.dataset.open,null);return;}
+ const c=e.target.closest('.kc');if(!c)return;const was=c.classList.contains('up');$$('#hand7 .kc').forEach(x=>x.classList.remove('up'));if(!was)c.classList.add('up');});
+$('#hand7').addEventListener('keydown',e=>{const o=e.target.closest('[data-open]');if(o&&e.key==='Enter'){e.preventDefault();openCase(o.dataset.open,null);}});
+/* el portátil: pegatinas que se mueven y, al tocarlas, dicen dónde las usé */
+const ring=(txt,col)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rp${txt.length}" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text fill="${col}"><textPath href="#rp${txt.length}" textLength="236">${txt}</textPath></text></svg>`;
+const tag=(hd,inn,em)=>`<span class="hd">${hd}</span><span class="in">${inn}${em?`<em>${em}</em>`:''}</span>`;
+const ST=[
+ {f:'tag lift',c:'#e63b2e',x:4,y:7,mx:3,my:3,r:-4,use:['uma','iam','manual'],
+  html:()=>tag(tr('HOLA, EDITO CON','HELLO, I EDIT WITH'),`Premiere Pro, DaVinci Resolve ${tr('y','and')} CapCut`)},
+ {f:'tag w2',c:'#dff700',hc:'#0a0a0a',x:44,y:5,mx:40,my:25,r:5,
+  html:()=>tag(tr('TAMBIÉN DISEÑO CON','I ALSO DESIGN WITH'),`Photoshop ${tr('y','and')} Canva`)},
+ {f:'tag',c:'#fa58a7',x:7,y:55,mx:3,my:50,r:3,use:['cancelled','laura'],
+  html:()=>tag(tr('APRENDÍ A PROGRAMAR PARA','I LEARNED TO CODE FOR'),'CANCELLED','HTML · CSS · JavaScript')},
+ {f:'tag w2',c:'#ff8326',x:46,y:56,mx:44,my:74,r:-5,use:['costarica'],
+  html:()=>tag(tr('Y WEBAR PARA','AND WEBAR FOR'),'Costa Rica',tr('realidad aumentada en el navegador','augmented reality in the browser'))},
+ {f:'slate dec',c:'#0a0a0a',x:33,y:33,mx:0,my:0,r:-8,html:()=>`<span class="bar"></span><span class="row">${tr('ESC.','SC.')} <i>01</i></span><span class="row">${tr('TOMA','TAKE')} <i>03</i></span>`},
+ {f:'oval dec',c:'#fdfdfb',x:73,y:78,mx:0,my:0,r:6,html:()=>`<span>${tr('(de momento)','(for now)')}</span>`},
+ {f:'spark dec',c:'#19c37d',x:64,y:39,mx:0,my:0,r:12,html:()=>''},
+ {f:'smile',c:'#f2f2ee',x:77,y:30,mx:62,my:50,r:10,
+  html:()=>ring(tr('Esto está pasando en mi cabeza · ','This is happening in my head · '),'#0a0a0a')+'<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round"><circle cx="41" cy="44" r="3.5" fill="#0a0a0a" stroke="none"/><circle cx="59" cy="44" r="3.5" fill="#0a0a0a" stroke="none"/><path d="M37 55c6 10 20 10 26 0"/></svg>'}
+];
+const lid=$('#tools');
+lid.innerHTML=ST.map((k,i)=>{
+ const tip=k.use?`<span class="tip"><b>${tr('sale en','where it shows up')}</b>${k.use.map(id=>`<i data-open="${id}" role="link" tabindex="0">${esc(P.find(p=>p.id===id).t)}</i>`).join('')}</span>`:'';
+ return `<span class="stk s-${k.f}" style="--c:${k.c};${k.hc?`--hc:${k.hc};`:''}--x:${k.x}%;--y:${k.y}%;--mx:${k.mx}%;--my:${k.my}%;--r:${k.r}deg" data-i="${i}"><span class="sk">${k.html()}</span><span class="peel" aria-hidden="true"></span>${tip}</span>`;}).join('');
+$$('#tools .stk').forEach(el=>{let sx,sy,ox=0,oy=0,on=false,mv=0;
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('.tip'))return;on=true;mv=0;sx=e.clientX-ox;sy=e.clientY-oy;el.setPointerCapture(e.pointerId);el.classList.add('drag');});
+ el.addEventListener('pointermove',e=>{if(!on)return;const nx=e.clientX-sx,ny=e.clientY-sy;mv+=Math.abs(nx-ox)+Math.abs(ny-oy);ox=nx;oy=ny;el.style.translate=`${ox}px ${oy}px`;});
+ const up=()=>{if(!on)return;on=false;el.classList.remove('drag');if(mv<6&&el.querySelector('.tip')){const was=el.classList.contains('open');$$('#tools .stk').forEach(x=>x.classList.remove('open'));if(!was)el.classList.add('open');}};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',()=>{on=false;el.classList.remove('drag');});});
+lid.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openCase(o.dataset.open,null);});
+lid.addEventListener('keydown',e=>{const o=e.target.closest('[data-open]');if(o&&e.key==='Enter')openCase(o.dataset.open,null);});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tools'))$$('#tools .stk.open').forEach(x=>x.classList.remove('open'));});
+
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause();});},true);
+function closeCase(){if(!csOpen)return;cs.classList.remove('in');csOpen=null;if(/^#p-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
+ setTimeout(()=>{cs.hidden=true;cs.innerHTML='';document.body.style.overflow='';if(Math.abs(scrollY-csY)>2)scrollTo({top:csY,behavior:'instant'});lastFocus&&lastFocus.focus({preventScroll:true});},calm?0:420);}
+
+/* ---------- la baraja: sacar cartas ---------- */
+const PALOS=[['Chisteras',['01_As','02','03','04','05','06','07','08','09','10','11_J','12_Q','13_K'].map(n=>`${n}_Chisteras`)],
+ ['Girasoles',['01_A','02_2','03_3','04_4','05_5','06_6','07_7','08_8','09_9','10_10','11_J','12_Q','13_K'].map(n=>`${n}_Girasoles`)],
+ ['Córdoba',['01_A','02_2','03_3','04_4','05_5','06_6','07_7','08_8','09_9','10_10'].map(n=>`${n}_Cordoba`)]];
+const ALL=[...PALOS.flatMap(([,c])=>c),'joker'];
+const LINES=L==='en'?['there it is','I like that one','another one, go on','don’t tell me which one you thought of','keep going, there are plenty left','look closely, it has details','I know this one by heart','almost got it, right?','the next one’s the one','this is where the «abracadabra» goes','a whole deck for just one birthday','still thinking of the same one?','I redrew this one more than once','fine, one more','don’t trust the deck','relax, there’s no trick']:['ahí la tienes','esa me gusta','otra, venga','no me digas cuál pensaste','sigue, que quedan muchas','mírala de cerca, que tiene detalles','esta me la sé de memoria','casi acierto, ¿a que sí?','la siguiente es la buena','aquí iría el «abracadabra»','una baraja entera para un solo cumpleaños','¿sigues pensando en la misma?','esta la dibujé más de una vez','vale, una más','no te fíes del mazo','tranqui, no hay trampa'];
+let pool=[];const nextLine=()=>{if(!pool.length)pool=LINES.slice().sort(()=>Math.random()-.5);return pool.pop();};
+const SUIT=L==='en'?{Chisteras:'top hats',Girasoles:'sunflowers',Cordoba:'Córdoba'}:{Chisteras:'chisteras',Girasoles:'girasoles',Cordoba:'Córdoba'};
+const cardLine=name=>{if(name==='joker')return tr('el gato bufón, haciendo equilibrio','the jester cat, keeping its balance');const m=name.match(/_(A|As|J|Q|K)_(\w+)/);const su=(name.match(/(Chisteras|Girasoles|Cordoba)/)||[])[1];
+ if(m&&/^A/.test(m[1]))return L==='en'?`the ace of ${SUIT[su]}`:`el as de ${SUIT[su]}`;if(m&&/[JQK]/.test(m[1]))return L==='en'?`a ${SUIT[su]} face card, with a portrait`:`una figura de ${SUIT[su]}, con retrato`;return null;};
+function initDeck(){const table=$('#table'),pile=$('#pile'),msg=$('#dkmsg');let order=[],out=[],n=0;
+ const cw=()=>Math.round(clamp(table.clientWidth*.2,96,170));
+ const shuffle=()=>{order=ALL.slice();for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}};
+ shuffle();table.style.setProperty('--cw',cw()+'px');$('#deck').style.setProperty('--cw',cw()+'px');
+ const draw=()=>{if(!order.length)shuffle();const name=order.pop();const w=cw();const el=document.createElement('div');el.className='card3';el.style.setProperty('--cw',w+'px');
+  el.innerHTML=`<div class="b"><img src="img/cartas/reverso.webp" alt=""></div><div class="f"><img src="img/cartas/${name}.webp" alt="Carta ${esc(name.replace(/_/g,' '))}"></div>`;
+  el.style.transform='translate(0,-50%)';el.style.zIndex=10+n;table.appendChild(el);out.push(el);
+  const slots=Math.max(1,Math.floor((table.clientWidth-w*1.3)/(w*.55)));const k=out.length-1;
+  if(out.length>slots){const old=out.shift();old.style.transform='translate(0,-50%)';setTimeout(()=>old.remove(),800);out.forEach((c,j)=>place(c,j,w));}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>out.forEach((c,j)=>place(c,j,w))));
+  el.addEventListener('click',()=>{el.classList.toggle('back');place(el,out.indexOf(el),w);});
+  msg.textContent=n===0?tr('¿era esta?','was it this one?'):(cardLine(name)||nextLine());if(!order.length)msg.textContent=tr('se acabó la baraja. vuelvo a barajar','that’s the whole deck. shuffling again');n++;};
+ const place=(el,j,w)=>{if(j<0)return;const tw=$('#table').clientWidth,nn=Math.max(out.length,1),room=tw-w*1.3-w*1.12-16,stp=nn>1?Math.min(w*.55,Math.max(room,0)/(nn-1)):0;const x=w*1.3+j*stp;const r=(Math.sin(j*12.9+el.dataset.s*1||j)*7).toFixed(1);
+  el.style.transform=`translate(${x}px,-50%) rotate(${r}deg) rotateY(${el.classList.contains('back')?0:180}deg)`;};
+ pile.addEventListener('click',draw);$('#draw').addEventListener('click',draw);
+ $('#shuf').addEventListener('click',()=>{out.forEach(c=>{c.style.transform='translate(0,-50%)';setTimeout(()=>c.remove(),800);});out=[];shuffle();n=0;msg.textContent=tr('piensa en una carta…','think of a card…');});
+}
+
+/* ---------- galería negra ---------- */
+/* cinco pasos; cada foto dice de qué proyecto es, si es de uno */
+const CH=[['Se me ocurre algo','Something occurs to me'],['Investigo','I look into it'],['Lo grabo','I shoot it'],['Lo monto','I edit it'],['Salgo a contarlo','I go out and tell it']];
+const G=[
+ [0,'proceso-08','donde empiezan las cosas','where things begin',-24,14,'clamp(190px,20vw,330px)'],
+ [0,'cr-sunset','Costa Rica, vista por una ventana','Costa Rica, seen through a window',26,-10,'clamp(130px,12vw,200px)','costarica'],
+ [1,'proceso-10','referencias, muchas','references, lots of them',24,-18,'clamp(160px,16vw,270px)'],
+ [1,'proceso-04','leyendo y subrayando','reading and underlining',-28,-6,'clamp(140px,13vw,220px)'],
+ [2,'proceso-05','el set, antes de grabar','the set, before shooting',-26,-12,'clamp(220px,25vw,420px)'],
+ [2,'proceso-07','el monitor manda','the monitor is the boss',28,14,'clamp(180px,19vw,310px)'],
+ [2,'uma-lab','grabando en un laboratorio de la UMA','filming in a UMA lab',-14,-22,'clamp(120px,11vw,190px)','uma'],
+ [2,'proceso-03','autorretrato con cámara','self-portrait with camera',32,-4,'clamp(150px,14vw,240px)'],
+ [2,'proceso-12','micros listos','mics ready',-30,10,'clamp(120px,11vw,180px)'],
+ [2,'proceso-13','grabando el podcast','recording the podcast',20,18,'clamp(220px,24vw,400px)','marcos'],
+ [2,'podcast','¿qué te pasa, Marcos? en el estudio','¿Qué te pasa, Marcos? in the studio',-22,-14,'clamp(230px,26vw,430px)','marcos'],
+ [3,'proceso-09','editando. otra versión más','editing. one more version',24,-16,'clamp(150px,14vw,230px)'],
+ [3,'iam-sea','el mar, en I AM','the sea, in I AM',-26,12,'clamp(220px,25vw,420px)','iam'],
+ [3,'iam-stage','Atlanta, en I AM','Atlanta, in I AM',22,20,'clamp(220px,24vw,400px)','iam'],
+ [4,'presentacion','la última diapositiva siempre dice gracias','the last slide always says thank you',-20,-8,'clamp(220px,25vw,420px)'],
+ [4,'proceso-16','un evento','an event',26,16,'clamp(210px,22vw,360px)']
+];
+/* recorrido: capítulo, sus fotos, siguiente capítulo... */
+const SEQ=[];let zz=-700;
+CH.forEach((c,k)=>{SEQ.push({ch:k,z:zz,x:k%2?6:-6,y:k%2?4:-4});zz-=330;G.forEach((g,i)=>{if(g[0]===k){SEQ.push({g:i,z:zz,x:g[4],y:g[5]});zz-=290;}});});
+const DEPTH=-zz+120;
+const world=$('#world'),gal=$('#galeria');
+world.innerHTML=SEQ.map(q=>{if(q.ch!=null)return `<div class="chap" aria-hidden="true"><span>(${q.ch+1}/${CH.length})</span>${esc(tr(CH[q.ch][0],CH[q.ch][1]))}</div>`;
+ const g=G[q.g],cap=tr(g[2],g[3]),pr=g[7]?P.find(p=>p.id===g[7]):null;
+ return `<figure class="pho" style="--w:${g[6]}"><button data-cur="${tr('Ampliar','Enlarge')}" data-g="${q.g}" aria-label="${tr('Ampliar','Enlarge')}: ${esc(cap)}"><img src="${src(g[1])}" alt="${esc(cap)}" loading="lazy" draggable="false"></button><figcaption>${esc(cap)}${pr?`<small>${tr('de','from')}: ${esc(pr.t)}</small>`:''}</figcaption></figure>`;}).join('');
+const items=[...world.children];
+
+world.addEventListener('pointerover',e=>world.classList.toggle('hov',!!e.target.closest('.pho')));
+world.addEventListener('pointerleave',()=>world.classList.remove('hov'));
+let gx=0,gy=0,tgx=0,tgy=0;
+gal.addEventListener('pointermove',e=>{tgx=e.clientX/W-.5;tgy=e.clientY/H-.5;},{passive:true});
+let gp=0;
+function galFrame(){const r=gal.getBoundingClientRect();if(r.bottom<0||r.top>H)return false;
+ const p=clamp(-r.top/(r.height-H),0,1);gp+=(p-gp)*.12;gx+=(tgx-gx)*.06;gy+=(tgy-gy)*.06;
+ world.style.transform=`rotateY(${(gx*7).toFixed(2)}deg) rotateX(${(-gy*5).toFixed(2)}deg)`;
+ const cam=gp*DEPTH,m=W<760?1.6:1.2;
+ items.forEach((el,i)=>{const q=SEQ[i];const z=q.z+cam;const drift=(i%2?1:-1)*gp*6;
+  const o=q.ch!=null?(z<-1150?0:z<-550?(z+1150)/600:z>150?Math.max(0,1-(z-150)/300):1):(z<-2600?0:z<-1700?(z+2600)/900:z>250?Math.max(0,1-(z-250)/350):1);
+  el.style.transform=`translate(-50%,-50%) translate3d(${(q.ch!=null?(W<760?0:q.x*m):(q.x+drift)*m).toFixed(2)}vw,${q.y}vh,${z.toFixed(1)}px)`;
+  el.style.opacity=o.toFixed(3);el.style.pointerEvents=o>.4?'auto':'none';el.style.visibility=o<=0?'hidden':'visible';});
+ $('#gintro').style.opacity=clamp(1-gp*7,0,1);
+ {const co=clamp((gp-.86)/.1,0,1);$('#close').style.opacity=co;$('#close').classList.toggle('on',co>.6);}world.style.opacity=clamp(1-(gp-.84)*7,0,1);
+ return Math.abs(p-gp)>.0005||Math.abs(tgx-gx)>.001;}
+const lb=$('#lb'),lbi=$('#lbi'),lbc=$('#lbc');let li=0;
+const lbg=$('#lbg');
+const showLb=i=>{li=(i+G.length)%G.length;const g=G[li],cap=tr(g[2],g[3]);lbi.src=src(g[1]);lbi.alt=cap;lbc.textContent=`(${String(li+1).padStart(2,'0')}/${G.length}) ${cap}`;
+ const pr=g[7]?P.find(p=>p.id===g[7]):null;lbg.hidden=!pr;if(pr){lbg.textContent=`${tr('Ver','See')} ${pr.t} →`;lbg.dataset.id=pr.id;}};
+lbg.addEventListener('click',()=>{const id=lbg.dataset.id;lb.hidden=true;document.body.style.overflow='';openCase(id,null);});
+world.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;lastFocus=b;showLb(+b.dataset.g);lb.hidden=false;document.body.style.overflow='hidden';$('#lbx').focus();});
+const closeLb=()=>{lb.hidden=true;document.body.style.overflow='';lastFocus&&lastFocus.focus({preventScroll:true});};
+$('#lbx').addEventListener('click',closeLb);$('#lbp').addEventListener('click',()=>showLb(li-1));$('#lbn').addEventListener('click',()=>showLb(li+1));
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!play.hidden)closePlay();else if(!lb.hidden)closeLb();else closeCase();}if(!lb.hidden){if(e.key==='ArrowRight')showLb(li+1);if(e.key==='ArrowLeft')showLb(li-1);}});
+
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('sara04gh@gmail.com');e.target.textContent=tr('Copiado','Copied');}catch(err){e.target.textContent='sara04gh@gmail.com';}});
+
+/* cabecera */
+const top=$('#top'),navs=$$('.top nav a');
+function topFrame(){const r=gal.getBoundingClientRect();top.classList.toggle('dark',r.top<30&&r.bottom>30);top.classList.toggle('sc',sec.getBoundingClientRect().bottom<60);
+ let on='';for(const id of ['proyectos','galeria','yo','hola']){const q=document.getElementById(id).getBoundingClientRect();if(q.top<H*.5)on=id;}
+ navs.forEach(a=>a.classList.toggle('on',a.dataset.s===on));}
+
+/* bucle */
+let until=0,raf=0,last=0;
+function kick(ms=700){until=Math.max(until,performance.now()+ms);if(!raf)raf=requestAnimationFrame(loop);}
+function loop(now){raf=0;const dt=last?Math.min((now-last)/1000,.05):.016;last=now;let busy=false;
+ if(fine){ccx+=(cx-ccx)*.22;ccy+=(cy-ccy)*.22;cur.style.transform=`translate(${ccx.toFixed(1)}px,${ccy.toFixed(1)}px)`;if(Math.abs(cx-ccx)>.4)busy=true;}
+ if(!calm){if(heroFrame(dt))busy=true;if(galFrame())busy=true;}
+ else{figs.forEach(f=>{f.style.transform='';f.style.opacity='';});items.forEach(el=>{el.style.opacity='';el.style.visibility='';el.style.pointerEvents='';el.style.transform='';});t1.style.opacity='';sub.style.opacity='';}
+ topFrame();
+ if(now<until||busy)raf=requestAnimationFrame(loop);else last=0;}
+addEventListener('pointermove',()=>kick(300),{passive:true});
+addEventListener('resize',()=>{layout();kick();});
+rm.addEventListener('change',e=>setCalm(e.matches));
+root.classList.toggle('calm',calm);calmBtn.setAttribute('aria-pressed',String(calm));
+layout();
+fromHash();
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{layout();kick(1200);});
+kick(1200);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" id="sara-svg">
+<defs>
+ <clipPath id="above"><path d="M0 0H420V330H360A150 34 0 0 1 60 330H0Z"/></clipPath>
+</defs>
+<g stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <!-- estrellas -->
+ <g id="sparks" stroke-width="3.5">
+  <path d="M52 230l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#dff700"/>
+  <path d="M370 196l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#fa58a7"/>
+  <path d="M352 286l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#03e29d"/>
+ </g>
+ <!-- borde trasero e interior -->
+ <path d="M35 330A175 42 0 0 1 385 330L360 330A150 34 0 0 0 60 330Z" fill="#15152a"/>
+ <ellipse cx="210" cy="330" rx="150" ry="34" fill="#07070f"/>
+ <!-- Sara -->
+ <g clip-path="url(#above)">
+  <g id="sara">
+   <path d="M108 372Q112 292 172 280L248 280Q308 292 312 372Z" fill="#7a1f35"/>
+   <path d="M190 240L190 288L230 288L230 240Z" fill="#f0bf98"/>
+   <path d="M172 281Q210 330 248 281Z" fill="#f0bf98"/>
+   <path d="M172 281q5 8 10 4q5 8 10 6q6 8 12 6q6 4 12-2q6 4 12-6q6 2 10-6q5 4 10-4" fill="none" stroke="#5a1626" stroke-width="3"/>
+   <path d="M185 284Q210 318 235 284" fill="none" stroke="#efca62" stroke-width="2.5"/>
+   <circle cx="210" cy="303" r="4" fill="#efca62" stroke-width="2"/>
+   <circle cx="210" cy="92" r="24" fill="#3b2620"/>
+   <ellipse cx="146" cy="196" rx="12" ry="17" fill="#f0bf98"/>
+   <ellipse cx="274" cy="196" rx="12" ry="17" fill="#f0bf98"/>
+   <circle cx="146" cy="216" r="4.5" fill="#efca62" stroke-width="2"/>
+   <circle cx="274" cy="216" r="4.5" fill="#efca62" stroke-width="2"/>
+   <path d="M144 180C144 228 168 262 210 262C252 262 276 228 276 180C276 140 250 116 210 116C170 116 144 140 144 180Z" fill="#f0bf98"/>
+   <path d="M142 186C134 128 172 104 210 104C248 104 286 128 278 186C270 160 252 140 210 140C168 140 150 160 142 186Z" fill="#3b2620"/>
+   <path d="M178 116Q196 108 214 110M222 112Q244 112 258 124M168 128Q176 120 186 118" fill="none" stroke="#6b4a3e" stroke-width="3"/>
+   <ellipse cx="166" cy="216" rx="13" ry="7" fill="#f4b5de" stroke="none" opacity=".75"/>
+   <ellipse cx="254" cy="216" rx="13" ry="7" fill="#f4b5de" stroke="none" opacity=".75"/>
+   <g id="eyes">
+    <ellipse cx="184" cy="182" rx="18" ry="22" fill="#fff"/>
+    <ellipse cx="236" cy="182" rx="18" ry="22" fill="#fff"/>
+    <g id="pupils" stroke="none" fill="#141414">
+     <circle cx="191" cy="171" r="7.5"/><circle cx="243" cy="171" r="7.5"/>
+     <circle cx="193.5" cy="168.5" r="2.2" fill="#fff"/><circle cx="245.5" cy="168.5" r="2.2" fill="#fff"/>
+    </g>
+   </g>
+   <path d="M164 152Q181 142 199 150" fill="none" stroke-width="5.5"/>
+   <path d="M220 144Q238 130 257 142" fill="none" stroke-width="5.5"/>
+   <path d="M211 192Q203 208 213 211" fill="none" stroke-width="4"/>
+   <path d="M192 232Q214 240 240 224" fill="none" stroke="#8a2a3a" stroke-width="5"/>
+   <path d="M236 221l7 6" fill="none" stroke="#8a2a3a" stroke-width="4"/>
+  </g>
+ </g>
+ <!-- sombrero (delante) -->
+ <path d="M60 342L74 494A136 22 0 0 0 346 494L360 342Z" fill="#15152a"/>
+ <path d="M84 360L94 488" fill="none" stroke="#3a3a66" stroke-width="10" opacity=".9"/>
+ <path d="M62 360L66 398Q210 420 354 398L358 360Q210 382 62 360Z" fill="#fa58a7"/>
+ <path d="M35 330A175 42 0 0 0 385 330L360 330A150 34 0 0 1 60 330Z" fill="#15152a"/>
+ <!-- manos -->
+ <g id="hands" fill="#f0bf98">
+  <path d="M84 340Q80 314 104 312Q128 312 130 338Q118 352 100 350Q88 348 84 340Z"/>
+  <path d="M100 322L100 340M112 320L112 342" fill="none" stroke-width="3"/>
+  <path d="M290 338Q292 312 316 312Q340 314 336 340Q332 348 320 350Q302 352 290 338Z"/>
+  <path d="M308 320L308 342M320 322L320 340" fill="none" stroke-width="3"/>
+ </g>
+</g>
+</svg>
